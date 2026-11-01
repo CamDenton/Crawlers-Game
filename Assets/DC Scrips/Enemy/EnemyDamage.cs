@@ -1,0 +1,106 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.AI;
+
+
+public class EnemyDamage : MonoBehaviour{
+
+    [SerializeField] private EnemyRefs reference; 
+    public Text attTex;
+    public Text intTex;
+    public Text armTex;
+    public Text wtTex;
+    int incomingDamage; 
+    public bool isDead = false;
+    [SerializeField] private Vector3 knockBackVelocity = Vector3.forward * 5;
+    [SerializeField] private float friction = 5f;
+    [SerializeField] private float knockForce = 30f;
+    [SerializeField] private Vector3 trackForward;
+    [SerializeField] private Vector3 backDir;
+
+
+    private void Awake()
+    {
+        reference = gameObject.GetComponent<EnemyRefs>();
+    }
+
+    // Use this for initialization
+    void Start () {
+
+    }
+	
+	// Update is called once per frame
+	void Update () {
+        reference.healthBar.maxValue = reference.stats.MaxHealth;
+        reference.healthBar.value = reference.stats.CurrentHealth;
+
+        /*attTex.text = "Att: " + eStats.Attack.ToString();
+        intTex.text = "Int: " + eStats.Intelligence.ToString();
+        armTex.text = "Armor: " + eStats.Armor.ToString();
+        wtTex.text = "WT: " + eStats.Weight.ToString();*/
+
+ 
+        if (reference.stats.CurrentHealth <= 0 && isDead == false)
+        {
+            SendMessageUpwards("RemoveSpawn", SendMessageOptions.DontRequireReceiver);
+            EnemDeath();
+
+        }
+
+        if (knockBackVelocity.magnitude > 0.05f)
+        {
+            reference.agent.isStopped = true;
+            reference.controller.Move(knockBackVelocity * Time.deltaTime);
+            knockBackVelocity = Vector3.Lerp(knockBackVelocity, Vector3.zero, friction * Time.deltaTime);
+
+        }
+
+        else
+        {
+            reference.agent.isStopped = false; 
+            knockBackVelocity = Vector3.zero;
+            //playerMovement.currentSpeed = playerMovement.speed;
+        }
+    }
+
+
+    public void Hit(int damage)
+    {
+        if (reference.status.isVulnerable)
+        {
+            incomingDamage = ((damage - reference.stats.Armor) * 2);
+            reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
+        }
+
+        else if(!reference.status.isVulnerable)
+        {
+            incomingDamage = damage - reference.stats.Armor;
+            reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
+        }
+
+        trackForward = transform.forward;
+        trackForward.y = 0f;
+        backDir = -trackForward.normalized;
+        knockBackVelocity = backDir * knockForce;
+        reference.enemyHitSound.Play();
+        //agent.Move(agent.transform.forward * -3); 
+        Debug.Log("Enemy hit with damage " + incomingDamage);
+
+    }
+
+    
+   public void Separate()
+    {
+        reference.agent.Move(reference.agent.transform.right* -8);
+    }
+
+    public void EnemDeath()
+    {
+        isDead = true; 
+        reference.enemyDeathSound.Play();
+        reference.movement.Rest();
+        Destroy(transform.gameObject, 1);
+    }
+}

@@ -1,0 +1,95 @@
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+EXCEPTION: NullReferenceException
+Handelabra.AeonsEnd.View.StatisticsPanel.AddCell (System.String text, Handelabra.AeonsEnd.View.StatisticsCell prefab, UnityEngine.UI.GridLayoutGroup grid) (at <c54c2ee309d74ac9ba3a2da23d407efe>:0)
+Handelabra.AeonsEnd.View.StatisticsPanel.AddWinRecordRow (System.String id, Handelabra.AeonsEnd.Engine.Controller.GameController game, System.Boolean showLocalTotal, System.Boolean showGlobalTotal, System.Int32 globalHistory) (at <c54c2ee309d74ac9ba3a2da23d407efe>:0)
+Handelabra.AeonsEnd.View.StatisticsPanel.AddStatRows (Handelabra.AeonsEnd.Engine.Controller.GameController game, System.Boolean showLocalTotal, System.Boolean showGlobalTotal, System.Int32 globalHistory) (at <c54c2ee309d74ac9ba3a2da23d407efe>:0)
+Handelabra.AeonsEnd.View.StatisticsPanel+<>c__DisplayClass9_0.<Configure>b__0 (System.Boolean success) (at <c54c2ee309d74ac9ba3a2da23d407efe>:0)
+Handelabra.SteamSocial.HandleGlobalStatsReceivedForLoadGlobalStats (Steamworks.GlobalStatsReceived_t pCallback, System.Boolean bIOFailure) (at <c54c2ee309d74ac9ba3a2da23d407efe>:0)
+Steamworks.CallResult`1[T].OnRunCallResult (System.IntPtr pvParam, System.Boolean bFailed, System.UInt64 hSteamAPICall_) (at <0c158f03369547b2b875e1b43d9d9c4b>:0)
+UnityEngine.Debug:LogException(Exception)
+Steamworks.CallbackDispatcher:ExceptionHandler(Exception)
+Steamworks.CallResult`1:OnRunCallResult(IntPtr, Boolean, UInt64)
+Steamworks.NativeMethods:SteamAPI_RunCallbacks()
+Steamworks.SteamAPI:RunCallbacks()
+SteamManager:Update()
+
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: SetInFront(true) will not work on an inactive game object!
+WARNING: SetInFront(true) will not work on an inactive game object!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: Internal: JobTempAlloc has allocations that are more than 4 frames old - this is not allowed and likely a leak
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
+WARNING: CanAutoEndMainPhase is true!
