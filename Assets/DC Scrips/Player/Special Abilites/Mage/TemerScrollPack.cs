@@ -133,4 +133,9 @@ public class TemerScrollPack : MonoBehaviour, Special {
 
         }
     }
+
+    public void SelectScroll(int scrollNumber)
+    {
+        specialSlot = scrollNumber; 
+    }
 }

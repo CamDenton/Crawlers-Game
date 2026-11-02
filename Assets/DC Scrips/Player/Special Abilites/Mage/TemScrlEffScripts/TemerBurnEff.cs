@@ -14,10 +14,10 @@ public class TemerBurnEff : MonoBehaviour
     {
 
         duration = Random.Range(4, 8);
-        radius = 5;
+        radius = 5f;
         power = 1; 
 
-        InvokeRepeating("startBurn", 0, 1);
+        InvokeRepeating("startBurn", 0, 3);
     }
 
     // Update is called once per frame
@@ -40,5 +40,11 @@ public class TemerBurnEff : MonoBehaviour
     private void OnDestroy()
     {
         CancelInvoke();
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.orange;
+        Gizmos.DrawSphere(gameObject.transform.position, 5f);
     }
 }
