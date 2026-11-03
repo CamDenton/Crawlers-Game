@@ -38,7 +38,7 @@ public class TemerScrollPack : MonoBehaviour, Special {
     public void Activate()
     {
         Debug.Log("Activate has happened");
-        specialSlot = Random.Range(1, 6);
+        //specialSlot = Random.Range(1, 6);
         parentPosition = instaPoint.transform.position;
 
         switch (specialSlot)
@@ -121,7 +121,7 @@ public class TemerScrollPack : MonoBehaviour, Special {
         playerID = ids.playerIDs[0];
         rePlayer = ReInput.players.GetPlayer(playerID);
 
-        if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false && isEnabled == true)
+        /*if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false && isEnabled == true)
         {
             //anim.SetBool("Special 3", true);
             Activate();
@@ -131,11 +131,23 @@ public class TemerScrollPack : MonoBehaviour, Special {
         else
         {
 
-        }
+        }*/
     }
 
     public void SelectScroll(int scrollNumber)
     {
-        specialSlot = scrollNumber; 
+        
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false && isEnabled == true)
+        {
+            //anim.SetBool("Special 3", true);
+            specialSlot = scrollNumber;
+            Activate();
+
+        }
+
+        else
+        {
+
+        }
     }
 }

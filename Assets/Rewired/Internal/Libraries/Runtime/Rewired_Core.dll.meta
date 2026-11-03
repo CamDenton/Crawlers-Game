@@ -17,13 +17,6 @@ labels:
 - Xbox360
 - XInput
 - DirectInput
-AssetOrigin:
-  serializedVersion: 1
-  productId: 21676
-  packageName: Rewired
-  packageVersion: 1.1.65.1
-  assetPath: Assets/Rewired/Internal/Libraries/Runtime/Rewired_Core.dll
-  uploadId: 993762
 PluginImporter:
   externalObjects: {}
   serializedVersion: 3
@@ -77,11 +70,6 @@ PluginImporter:
     Switch:
       enabled: 1
       settings: {}
-    VisionOS:
-      enabled: 1
-      settings:
-        CompileFlags: 
-        FrameworkDependencies: 
     WebGL:
       enabled: 1
       settings: {}
@@ -111,6 +99,18 @@ PluginImporter:
       settings:
         CompileFlags: 
         FrameworkDependencies: 
+    VisionOS:
+      enabled: 1
+      settings:
+        CompileFlags: 
+        FrameworkDependencies: 
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 21676
+  packageName: Rewired
+  packageVersion: 1.1.65.5
+  assetPath: Assets/Rewired/Internal/Libraries/Runtime/Rewired_Core.dll
+  uploadId: 1023140

@@ -1,6 +1,18 @@
 ﻿// Copyright (c) 2024 Augie R. Maddox, Guavaman Enterprises. All rights reserved.
 
-#if UNITY_6000 || UNITY_6000_0_OR_NEWER
+#if UNITY_9000 || UNITY_9000_0_OR_NEWER
+#define UNITY_9000_PLUS
+#endif
+
+#if UNITY_8000 || UNITY_8000_0_OR_NEWER || UNITY_9000_PLUS
+#define UNITY_8000_PLUS
+#endif
+
+#if UNITY_7000 || UNITY_7000_0_OR_NEWER || UNITY_8000_PLUS
+#define UNITY_7000_PLUS
+#endif
+
+#if UNITY_6000 || UNITY_6000_0_OR_NEWER || UNITY_7000_PLUS
 #define UNITY_6000_PLUS
 #endif
 

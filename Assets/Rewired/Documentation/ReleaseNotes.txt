@@ -1,3 +1,23 @@
+1.1.65.5:
+
+    Changes:
+      - Enhanced Device Support: Changed Dual Sense internal driver output report buffer length to support Dual Sense Edge when connected via USB on Windows.
+
+1.1.65.4:
+
+    Changes:
+      - Internal changes to prevent crashes in CoreCLR.
+
+1.1.65.3:
+
+    Changes:
+      - Glyphs pack: Changed Xbox controller left and right stick labels to "LS" and "RS" to conform to Xbox platform standards.
+
+1.1.65.2:
+
+    Bug Fixes:
+      - Fixed incorrect boolean marshaling in SDL3 implementation.
+
 1.1.65.1:
 
     Changes:
