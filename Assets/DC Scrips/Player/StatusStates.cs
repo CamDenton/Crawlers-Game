@@ -30,7 +30,6 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     public float burnCounter;
     public float poisonCounter;
     public float healCounter;
-    public Transform parentObject;
     Vector3 playerPos;
     PlayerStats pStats; 
     EnemyStats eStats;
@@ -54,7 +53,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             else if (gameObject.tag == "Enemy")
             {
                 Debug.Log("Enemy is Stunned");
-                parentObject.GetComponent<NavMeshAgent>().enabled = false;
+                gameObject.GetComponent<NavMeshAgent>().enabled = false;
                 isStunned = true; 
             }
 
@@ -80,7 +79,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         else if (gameObject.tag == "Enemy")
         {
-            parentObject.GetComponent<NavMeshAgent>().enabled = true;
+            gameObject.GetComponent<NavMeshAgent>().enabled = true;
             isStunned = false; 
         }
 
@@ -121,7 +120,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         else if (gameObject.tag == "Enemy")
         {
             Debug.Log("Enemy Should Explode");
-            parentObject.GetComponent<Rigidbody>().AddExplosionForce(strength, parentObject.transform.position, 20, 10);
+            gameObject.GetComponent<Rigidbody>().AddExplosionForce(strength, gameObject.transform.position, 20, 10);
         }
     }
 
@@ -361,7 +360,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 	
 	// Update is called once per frame
 	void Update () {
-        parentObject = gameObject.transform.parent;
+
 
         if (kbVelocity.magnitude > 0.05f && gameObject.tag == "Player")
         {

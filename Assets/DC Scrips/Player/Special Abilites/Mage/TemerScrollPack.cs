@@ -27,7 +27,8 @@ public class TemerScrollPack : MonoBehaviour, Special {
     public GameObject temerObj; 
     public GameObject instaPoint;
     public bool isEnabled = false;
-    int specialSlot;
+    [SerializeField] int usedScroll;
+    [SerializeField] int scrollNumber;
 
     public int playerID;
     public GameObject pidArray;
@@ -38,41 +39,43 @@ public class TemerScrollPack : MonoBehaviour, Special {
     public void Activate()
     {
         Debug.Log("Activate has happened");
-        //specialSlot = Random.Range(1, 6);
         parentPosition = instaPoint.transform.position;
 
-        switch (specialSlot)
+        switch (scrollNumber, usedScroll==scrollNumber)
         {
-            case 1:
+            case (1, false):
                 temerObj = Instantiate(effects[0], parentPosition, instaPoint.transform.rotation);
                 break;
 
-            case 2:
+            case (2, false):
                 temerObj = Instantiate(effects[1], parentPosition, instaPoint.transform.rotation);
                 break;
 
-            case 3:
+            case (3, false):
                 temerObj = Instantiate(effects[2], parentPosition, instaPoint.transform.rotation);
                 break;
 
-            case 4:
+            case (4, false):
                 temerObj = Instantiate(effects[3], parentPosition, instaPoint.transform.rotation);
                 break;
 
-            case 5:
+            case (5, false):
                 temerObj = Instantiate(effects[4], parentPosition, instaPoint.transform.rotation);
                 break;
 
-            case 6:
+            case (6, false):
                 temerObj = Instantiate(effects[5], parentPosition, instaPoint.transform.rotation);
+                break;
+            default:
                 break;
 
         }
-
+        usedScroll = scrollNumber;
         scrollCopy = Instantiate(scroll, parentPosition, instaPoint.transform.rotation);
         cDActive = true;
         anim.SetBool("Special 3", false);
         StartCoroutine(Ongoing(cooldown));
+        Invoke("DestroyScroll", 3f);
 
     }
 
@@ -88,11 +91,18 @@ public class TemerScrollPack : MonoBehaviour, Special {
         Debug.Log("Cooldown is" + " " + cDActive);
         StopCoroutine(Ongoing(cooldown));
     }
+    
+    public void DestroyScroll()
+    {
+        Destroy(scrollCopy);
+    }
 
     void Start()
     {
         playerController = gameObject.GetComponent<CharacterController>();
         anim = GetComponent<Animator>();
+        scrollNumber = 1;
+        usedScroll = 0;
         //effects = new GameObject[6];
         if (gameObject.GetComponent<PlayerMov>())
         {
@@ -121,26 +131,20 @@ public class TemerScrollPack : MonoBehaviour, Special {
         playerID = ids.playerIDs[0];
         rePlayer = ReInput.players.GetPlayer(playerID);
 
-        /*if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false && isEnabled == true)
+        if (rePlayer.GetButtonDown("UIVertical") && scrollNumber > 1)
         {
-            //anim.SetBool("Special 3", true);
-            Activate();
+            scrollNumber--;
 
         }
 
-        else
+        else if (rePlayer.GetNegativeButtonDown("UIVertical") && scrollNumber < 6)
         {
+            scrollNumber++;
+        }
 
-        }*/
-    }
-
-    public void SelectScroll(int scrollNumber)
-    {
-        
         if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false && isEnabled == true)
         {
             //anim.SetBool("Special 3", true);
-            specialSlot = scrollNumber;
             Activate();
 
         }
@@ -150,4 +154,5 @@ public class TemerScrollPack : MonoBehaviour, Special {
 
         }
     }
+
 }

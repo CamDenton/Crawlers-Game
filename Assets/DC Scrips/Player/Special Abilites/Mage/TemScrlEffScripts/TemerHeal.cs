@@ -14,10 +14,10 @@ public class TemerHeal : MonoBehaviour
     void Start()
     {
         hPower = Random.Range(10, 20);
-        hDuration = 1; 
+        hDuration = 1f; 
         radius = 30f;
 
-        Invoke("startHealing", 1);
+        Invoke("startHealing", 1f);
     }
 
     // Update is called once per frame
