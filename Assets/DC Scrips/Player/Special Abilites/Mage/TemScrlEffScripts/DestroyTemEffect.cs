@@ -22,7 +22,7 @@ public class DestroyTemEffect : MonoBehaviour
 
     public void RemoveObject()
     {   
-        Instantiate(destroyEff, this.gameObject.transform.position, gameObject.transform.rotation);
+        //Instantiate(destroyEff, this.gameObject.transform.position, gameObject.transform.rotation);
         Destroy(this.gameObject);
     }
 

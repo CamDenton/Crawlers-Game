@@ -62,7 +62,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         else
         {
-
+            return;
         }
         
     }
