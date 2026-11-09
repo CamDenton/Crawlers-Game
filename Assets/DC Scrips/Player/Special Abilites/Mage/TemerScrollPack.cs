@@ -28,7 +28,7 @@ public class TemerScrollPack : MonoBehaviour, Special {
     public GameObject instaPoint;
     public bool isEnabled = false;
     [SerializeField] int usedScroll;
-    [SerializeField] int scrollNumber;
+    public int scrollNumber;
 
     public int playerID;
     public GameObject pidArray;

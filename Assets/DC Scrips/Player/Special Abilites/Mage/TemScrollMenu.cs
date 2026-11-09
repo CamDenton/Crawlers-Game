@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class TemScrollMenu : MonoBehaviour
 {
-    public TextMesh scrollText;
+    public TextMeshProUGUI scrollText;
     public TemerScrollPack temPack;
     public int currentScroll;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -15,6 +16,25 @@ public class TemScrollMenu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        currentScroll = temPack.scrollNumber;
+
+        switch(currentScroll)
+        {
+            case 1:
+                scrollText.text = "Scroll of Rejection";
+                break;
+            case 2:
+                scrollText.text = "Scroll of Static";
+                break;
+            case 3:
+                scrollText.text = "Scroll of Infernos";
+                break;
+            case 4:
+                scrollText.text = "Scroll of Rejuvenation";
+                break;
+            case 5:
+                scrollText.text = "Scroll of Fracturing";
+                break;
+        }
     }
 }
