@@ -5,10 +5,10 @@ using UnityEngine;
 public class MirageBomb : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 50;
+    public float cost = 50;
     public GameObject bombObj;
-    public int baseDamage = 10;
-    public int fullDamage;
+    public float baseDamage = 10;
+    public float fullDamage;
     public float cDown = 3;
     public bool cDActive = false;
     public bool isEnabled = false; 
@@ -24,7 +24,7 @@ public class MirageBomb : MonoBehaviour, Special {
     public string currentEffect = null;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
 
 
 

@@ -6,7 +6,7 @@ public class TemerPoison : MonoBehaviour
 {
     public float duration;
     public float radius;
-    public int power;
+    public float power;
     public LayerMask layer;
 
     // Start is called before the first frame update

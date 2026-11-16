@@ -100,7 +100,7 @@ public class PlayerCombat : MonoBehaviour {
 
    
 
-    public void Hit(int damage)
+    public void Hit(float damage)
     {
         if (isBlocking && !isDodging)
         {

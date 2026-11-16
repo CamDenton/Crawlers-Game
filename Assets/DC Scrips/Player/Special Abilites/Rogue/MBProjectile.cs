@@ -6,13 +6,13 @@ public class MBProjectile : MonoBehaviour {
 
     public MirageBomb mirageParent; 
     public string parentName = string.Empty;
-    public int damage;
-    public int currentDamage;
-    public int bombRadius;
+    public float damage;
+    public float currentDamage;
+    public float bombRadius;
     public string currentEffect;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
     Rigidbody projectileBody;
     public float speed;
     public float speedV;

@@ -5,8 +5,8 @@ using Rewired;
 
 public class Rally : MonoBehaviour, Special {
     private string specialButton = string.Empty;
-    public int cost = 0;
-    public int rallyPower = 0;
+    public float cost = 0;
+    public float rallyPower = 0;
     public float cooldown = 0;
     public float rallyRadius = 0; 
     public bool cDActive = false;

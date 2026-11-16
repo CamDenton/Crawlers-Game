@@ -6,7 +6,7 @@ public class TemerVulnEff : MonoBehaviour
 {
     public float duration;
     public float distance;
-    public int damage; 
+    public float damage; 
     public GameObject castPoint;
     public Vector3 castPointV; 
     public LayerMask layer;

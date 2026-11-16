@@ -8,8 +8,8 @@ public class TemerScrollPack : MonoBehaviour, Special {
     string currentEffect;
     public float effectDuration;
     float effectStrength;
-    public int effectDamage;
-    public int cost = 0;
+    public float effectDamage;
+    public float cost = 0;
     public float cooldown = 0;
     public bool cDActive = false;
     Vector3 playerV;

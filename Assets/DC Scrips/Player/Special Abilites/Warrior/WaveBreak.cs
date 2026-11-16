@@ -6,10 +6,10 @@ using Rewired;
 public class WaveBreak : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 50;
+    public float cost = 50;
     public GameObject waveObj;
-    public int baseDamage = 10;
-    public int fullDamage; 
+    public float baseDamage = 10;
+    public float fullDamage; 
     public float cDown = 3;
     public bool cDActive = false;
     Vector3 parentPosition;

@@ -6,21 +6,21 @@ public class StandardProjectile : MonoBehaviour {
 
     public string parentName = string.Empty;
     //public GameObject parentObj;
-    public int damage;
-    public int currentDamage;
+    public float damage;
+    public float currentDamage;
     Rigidbody projectileBody;
     public Vector3 endLocation; 
-    public int velocity;
-    public int speed;
+    public float velocity;
+    public float speed;
     public string currentEffect = null;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
 
     private void Awake()
     {
         projectileBody = GetComponentInChildren<Rigidbody>();
-        velocity = 75;
+        velocity = 75f;
         //projectileBody.AddRelativeForce(transform.TransformDirection(Vector3.forward) * velocity, ForceMode.Impulse);
     }
 

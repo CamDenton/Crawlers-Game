@@ -5,17 +5,28 @@ using UnityEngine;
 public class EnemyStats : MonoBehaviour {
     public EnemyType type;
     public string eName;
-    protected int eCurrentHealth;
-    protected int eMaxhealth; 
-    protected int eCurrentStamina;
-    protected int eMaxStamina;
-    protected int eCurrentMana;
-    protected int eMaxMana; 
-    public int eAttack;
-    protected int eArmor;
-    protected int eIntelligence;
-    protected int eWeight;
-    protected int eSpeed;
+    protected float eCurrentHealth;
+    protected float eMaxhealth; 
+    protected float eCurrentStamina;
+    protected float eMaxStamina;
+    protected float eCurrentMana;
+    protected float eMaxMana; 
+    public float eAttack;
+    public float finalAttack;
+    protected float eArmor;
+    protected float eIntelligence;
+    protected float eWeight;
+    protected float eSpeed;
+    float atkbuffMod = 0;
+    float intBuffMod = 0;
+    float armBuffMod = 0;
+    float atkDebuffMod = 0;
+    float intDebuffMod = 0;
+    float armDeBuffMod = 0;
+    float speedBuffMod = 0;
+    float speedDebuffMod = 0;
+    public bool usesAtk;
+    public bool usesInt;
 
     // Use this for initialization
     void Start () {
@@ -39,70 +50,154 @@ public class EnemyStats : MonoBehaviour {
 
 	}
 
-    public int CurrentHealth
+    public float CurrentHealth
     {
         get { return eCurrentHealth; }
         set { eCurrentHealth = value;  }
     }
 
-    public int MaxHealth
+    public float MaxHealth
     {
         get { return eMaxhealth; }
         set { eMaxhealth = value; }
     }
 
-    public int CurrentStamina
+    public float CurrentStamina
     {
         get { return eCurrentStamina; }
         set { eCurrentStamina = value; }
     }
 
-    public int MaxStamina
+    public float MaxStamina
     {
         get { return eMaxStamina; }
         set { eMaxStamina = value; }
     }
 
-    public int CurrentMana
+    public float CurrentMana
     {
         get { return eCurrentMana; }
         set { eCurrentMana = value; }
     }
 
-    public int MaxMana
+    public float MaxMana
     {
         get { return eMaxMana; }
         set { eMaxMana = value; }
     }
 
-    public int Attack
+    public float Attack
     {
         get { return eAttack; }
         set { eAttack = value; }
     }
 
-    public int Armor
+    public float Armor
     {
         get { return eArmor; }
         set { eArmor = value; }
     }
 
-    public int Intelligence
+    public float Intelligence
     {
         get { return eIntelligence; }
         set { eIntelligence = value; }
     }
 
-    public int Weight
+    public float Weight
     {
         get { return eWeight; }
         set { eWeight = value; }
     }
 
-    public int Speed
+    public float Speed
     {
         get { return eSpeed; }
         set { eSpeed = value; }
+    }
+
+    public void ApplyAtkBuffMod(float mod)
+    {
+        atkbuffMod += mod;
+
+    }
+
+    public void ApplyInttBuffMod(float mod)
+    {
+        intBuffMod += mod;
+    }
+
+    public void ApplyArmorBuffMod(float mod)
+    {
+        armBuffMod += mod;
+    }
+
+    public void ApplySpeedBuffMod(float mod)
+    {
+        speedBuffMod += mod;
+    }
+
+    public void RemoveAtkBuffMod(float mod)
+    {
+        atkbuffMod -= mod;
+
+    }
+
+    public void RemoveInttBuffMod(float mod)
+    {
+        intBuffMod -= mod;
+    }
+
+    public void RemoveArmorBuffMod(float mod)
+    {
+        armBuffMod -= mod;
+    }
+
+    public void RemoveSpeedBuffMod(float mod)
+    {
+        speedBuffMod -= mod;
+    }
+
+    public void ApplyAtkDebuffMod(float mod)
+    {
+        atkDebuffMod += mod;
+
+    }
+
+    public void ApplyInttDebuffMod(float mod)
+    {
+        intDebuffMod += mod;
+    }
+
+    public void ApplyArmorDebuffMod(float mod)
+    {
+        armDeBuffMod += mod;
+    }
+
+    public void ApplySpeedDebuffMod(float mod)
+    {
+        speedDebuffMod += mod;
+    }
+
+    public void RemoveAtkDebuffMod(float mod)
+    {
+        atkDebuffMod -= mod;
+
+    }
+
+    public void RemoveInttDebuffMod(float mod)
+    {
+        intDebuffMod -= mod;
+    }
+
+    public void RemoveArmorDebuffMod(float mod)
+    {
+        armDeBuffMod -= mod;
+    }
+
+    public void RemoveSpeedDebuffMod(float mod)
+    {
+        speedDebuffMod -= mod;
     }
 
 }

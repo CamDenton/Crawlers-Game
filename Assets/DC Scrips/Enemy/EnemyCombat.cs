@@ -7,12 +7,12 @@ using UnityEngine.AI;
 public class EnemyCombat : MonoBehaviour {
 
     [SerializeField] private EnemyRefs reference;
-    public int damageInt = 0;
+    public float damageInt = 0;
     public Text attTex;
     public Text intTex;
     public Text armTex;
     public Text wtTex;
-    int incomingDamage;
+    float incomingDamage;
     public bool isDead = false;
     [SerializeField] private Vector3 knockBackVelocity = Vector3.forward * 5;
     [SerializeField] private float friction = 5f;
@@ -69,7 +69,7 @@ public class EnemyCombat : MonoBehaviour {
     }
 
 
-    public void Hit(int damage)
+    public void Hit(float damage)
     {
         if (reference.status.isVulnerable)
         {

@@ -12,7 +12,7 @@ public class EnemyDamage : MonoBehaviour{
     public Text intTex;
     public Text armTex;
     public Text wtTex;
-    int incomingDamage; 
+    float incomingDamage; 
     public bool isDead = false;
     [SerializeField] private Vector3 knockBackVelocity = Vector3.forward * 5;
     [SerializeField] private float friction = 5f;
@@ -66,7 +66,7 @@ public class EnemyDamage : MonoBehaviour{
     }
 
 
-    public void Hit(int damage)
+    public void Hit(float damage)
     {
         if (reference.status.isVulnerable)
         {

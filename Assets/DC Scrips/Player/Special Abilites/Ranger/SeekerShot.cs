@@ -5,10 +5,10 @@ using UnityEngine;
 public class SeekerShot : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 20;
+    public float cost = 20;
     public GameObject arrowObj;
-    public int baseDamage = 0;
-    public int fullDamage;
+    public float baseDamage = 0;
+    public float fullDamage;
     public float cDown = 3;
     public bool cDActive = false;
     Vector3 parentPosition;

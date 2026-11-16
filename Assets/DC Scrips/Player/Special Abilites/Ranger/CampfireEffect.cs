@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CampfireEffect : MonoBehaviour {
 
-    public int healAmount;
-    public int buffAmount; 
+    public float healAmount;
+    public float buffAmount; 
     public float campDuration; 
     public GameObject[] monsterList;
     public GameObject[] spawnPoints;

@@ -5,8 +5,8 @@ using UnityEngine;
 public class VSProjectile : MonoBehaviour {
 
     public string parentName = string.Empty;
-    public int damage;
-    public int currentDamage;
+    public float damage;
+    public float currentDamage;
     public float vDura; 
     Rigidbody projectileBody;
     public float velocity;

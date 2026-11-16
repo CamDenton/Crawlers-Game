@@ -5,14 +5,14 @@ using UnityEngine.AI;
 
 
 public class PlayerAttack : MonoBehaviour {
-    public int AttackInt;
+    public float attackF;
     Animator anim;
     public bool hasHit = false;
     public PlayerStats stats;
     public string currentEffect = null; 
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage; 
+    public float effectDamage; 
     public AudioSource swingSound;
    
 	// Use this for initialization
@@ -24,7 +24,7 @@ public class PlayerAttack : MonoBehaviour {
 	// Update is called once per frame
 	void Update () {
 
-        AttackInt = stats.playerFinalDmg;
+        attackF = stats.playerFinalDmg;
         
 
     }
@@ -60,9 +60,9 @@ public class PlayerAttack : MonoBehaviour {
         effectStrength = strength;
     }
 
-    public void ChangeEffectDamage(int damamge)
+    public void ChangeEffectDamage(float damage)
     {
-        effectDamage = damamge;
+        effectDamage = damage;
     }
 
     void OnTriggerEnter(Collider coll)
@@ -74,7 +74,7 @@ public class PlayerAttack : MonoBehaviour {
         {
 
             //coll.gameObject.SendMessage("Hit", AttackInt, SendMessageOptions.DontRequireReceiver);
-            coll.gameObject.GetComponent<EnemyCombat>().Hit(AttackInt);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(attackF);
 
             Debug.Log(coll + " " + coll.gameObject.name);
             Debug.Log(currentEffect);

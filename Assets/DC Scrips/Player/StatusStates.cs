@@ -5,22 +5,27 @@ using UnityEngine.AI;
 using UnityEngine.UI;
 
 
-public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, IBurnable, IPowerable, IPoisonable, IHealable {
+public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, IBurnable, IPowerable, IDebuffable, IPoisonable, IHealable, IFreezeable, ICloakable {
     public bool stunnable;
     public bool flammable;
+    public bool freezeable;
     public bool knockable;
     public bool buffable;
+    public bool debuffable;
+    public bool cloakable;
     public bool poisonable;
     public bool exposeable;
     public bool healable; 
     public bool isStunned;
     public bool isBurning;
+    public bool isFrozen;
     public bool isBuffed;
+    public bool isDebuffed;
     public bool isPoisoned;
     public bool isVulnerable;
     public bool isHealing; 
-    int pOldStat;
-    int eOldStat;
+    float playerBuffStat;
+    float enemyBuffStat;
     public Image stunImage;
     public Image burnImage;
     public Image poisonImage;
@@ -39,10 +44,10 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     EnemyRefs references;
     [SerializeField] private float friction = 5f;
 
-    #region Stun System
+    #region Stun
     public void Stun(float duration)
     {
-        if(stunnable == true)
+        if(stunnable)
         {
             Debug.Log("Stun Activated");
             if (gameObject.tag == "Player")
@@ -92,18 +97,30 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     #region Knockback
     public void Knockback(float strength)
     {
-        if (gameObject.tag == "Player")
+        if (knockable)
         {
-            gameObject.GetComponent<CharacterController>().Move(gameObject.GetComponent<CharacterController>().transform.forward * (-strength + pStats.Weight));
+            if (gameObject.tag == "Player")
+            {
+                Vector3 trackForward = transform.forward;
+                trackForward.y = 0f;
+                Vector3 backDir = -trackForward.normalized;
+                kbVelocity = backDir * (strength - pStats.Weight);
+            }
+
+            else if (gameObject.tag == "Enemy")
+            {
+                Vector3 trackForward = transform.forward;
+                trackForward.y = 0f;
+                Vector3 backDir = -trackForward.normalized;
+                kbVelocity = backDir * (strength - eStats.Weight);
+            }
         }
 
-        else if (gameObject.tag == "Enemy")
+        else
         {
-            Vector3 trackForward = transform.forward;
-            trackForward.y = 0f;
-            Vector3 backDir = -trackForward.normalized;
-            kbVelocity = backDir * (strength - eStats.Weight);
+            return;
         }
+        
     }
     #endregion
 
@@ -128,15 +145,39 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
 
     #region Burn
-    public void Burn(float duration, int power)
+    public void Burn(float duration, float power)
     {
-        isBurning = true;
-        burnCounter = duration; 
-        Debug.Log("Burn duration is " + duration);
-        StartCoroutine(Burning(duration, power)); 
+        if (flammable)
+        {
+            isBurning = true;
+            burnCounter = duration;
+            Debug.Log("Burn duration is " + duration);
+            StartCoroutine(Burning(duration, power));
+        }
+
+        else
+        {
+            return;
+        }
+         
     }
 
-    public IEnumerator Burning(float durationR, int powerR)
+    public void BurnContinuous(float power)
+    {
+        if (flammable)
+        {
+            isBurning = true;
+            StartCoroutine(Burning(999, power));
+        }
+
+        else
+        {
+            return;
+        }
+        
+    }
+
+    public IEnumerator Burning(float durationR, float powerR)
     {
        for(int i=0; i < burnCounter; i++)
         {
@@ -154,9 +195,45 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
     #endregion
 
+    public void Freeze(float duration)
+    {
+        isFrozen = false;
+        StartCoroutine(Unfreeze(duration));
+    }
+
+    public IEnumerator Unfreeze(float durationR)
+    {
+        for (int i = 0; i < durationR; i++)
+        {
+            if (gameObject.tag == "Player")
+            {
+                playerMovement.currentSpeed = 0;
+            }
+
+            if (gameObject.tag == "Enemy")
+            {
+                references.agent.isStopped = true;
+            }
+
+            yield return new WaitForSeconds(1);
+        }
+
+        isFrozen = false;
+        if (gameObject.tag == "Player")
+        {
+            playerMovement.currentSpeed = playerMovement.speed;
+        }
+
+        if (gameObject.tag == "Enemy")
+        {
+            references.agent.isStopped = false;
+        }
+        StopCoroutine(Unfreeze(durationR));
+    }
+
     #region Poison
 
-    public void Poison(float duration, int power)
+    public void Poison(float duration, float power)
     {
         if(poisonable)
         {
@@ -172,13 +249,21 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         
     }
 
-    public IEnumerator Curing(float duration, int powerR)
+    public void PoisonContinuous(float power)
+    {
+        StartCoroutine(Curing(999, power));
+        isPoisoned = true;
+    }
+
+    public IEnumerator Curing(float duration, float powerR)
     {
         for(int i=0; i < poisonCounter; i++)
         {
             if (gameObject.tag == "Enemy")
             {
-               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth = gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth - powerR;
+               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth = 
+               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth - 
+               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth * (powerR * 0.1f);
             }
 
             yield return new WaitForSeconds(1);
@@ -192,12 +277,12 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
     #region Power Up
 
-    public void PowerUp(float duration, int power, string[] stats)
+    public void PowerUp(float duration, float power, string[] stats)
     {
         if(gameObject.tag == "Player")
         {
-            pOldStat = pStats.buffMod;
-            Debug.Log("Old attack is " + pOldStat);
+            playerBuffStat = power;
+            Debug.Log("Old attack is " + playerBuffStat);
             pStats.BuffModifier(power);
 
             foreach (string stat in stats)
@@ -205,23 +290,23 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
                 switch (stat)
                 {
                     case "Attack":
-                        pStats.ApplyAtkBuffMod();
+                        pStats.ApplyAtkBuffMod(power);
                         break;
 
                     case "Intelligence":
-                        pStats.ApplyInttBuffMod();
+                        pStats.ApplyInttBuffMod(power);
                         break;
 
                     case "Armor":
-                        pStats.ApplyArmorBuffMod();
+                        pStats.ApplyArmorBuffMod(power);
                         break;
 
                     case "Speed":
-                        pStats.ApplySpeedBuffMod();
+                        pStats.ApplySpeedBuffMod(power);
                         break;
 
                     default:
-                        pStats.ApplyAtkBuffMod();
+                        pStats.ApplyAtkBuffMod(power);
                         break;
                 }
             }
@@ -232,11 +317,58 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         else if(gameObject.tag == "Enemy")
         {
-            eOldStat = eStats.eAttack;
+            enemyBuffStat = eStats.eAttack;
             eStats.eAttack += power;
         }
 
         StartCoroutine(PowerReturn(duration, stats));
+    }
+
+    public void PowerUpContinuous(float power, string[] stats)
+    {
+        if (gameObject.tag == "Player")
+        {
+            playerBuffStat = power;
+            Debug.Log("Old attack is " + playerBuffStat);
+            pStats.BuffModifier(power);
+
+            foreach (string stat in stats)
+            {
+                switch (stat)
+                {
+                    case "Attack":
+                        pStats.ApplyAtkBuffMod(power);
+                        break;
+
+                    case "Intelligence":
+                        pStats.ApplyInttBuffMod(power);
+                        break;
+
+                    case "Armor":
+                        pStats.ApplyArmorBuffMod(power);
+                        break;
+
+                    case "Speed":
+                        pStats.ApplySpeedBuffMod(power);
+                        break;
+
+                    default:
+                        pStats.ApplyAtkBuffMod(power);
+                        break;
+                }
+            }
+
+            isBuffed = true;
+
+        }
+
+        else if (gameObject.tag == "Enemy")
+        {
+            enemyBuffStat = eStats.eAttack;
+            eStats.eAttack += power;
+        }
+
+        StartCoroutine(PowerReturn(999, stats));
     }
 
     public IEnumerator PowerReturn(float durationR, string[] stats)
@@ -245,7 +377,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         if(gameObject.tag == "Player")
         {
-            pStats.BuffModifier(pOldStat);
+            pStats.BuffModifier(playerBuffStat);
             Debug.Log("Buff Mod is " + pStats.buffMod);
            
 
@@ -254,23 +386,23 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
                 switch (stat)
                 {
                     case "Attack":
-                        pStats.ApplyAtkBuffMod();
+                        pStats.RemoveAtkBuffMod(playerBuffStat);
                         break;
 
                     case "Intelligence":
-                        pStats.ApplyInttBuffMod();
+                        pStats.RemoveInttBuffMod(playerBuffStat);
                         break;
 
                     case "Armor":
-                        pStats.ApplyArmorBuffMod();
+                        pStats.RemoveArmorBuffMod(playerBuffStat);
                         break;
 
                     case "Speed":
-                        pStats.ApplySpeedBuffMod();
+                        pStats.RemoveSpeedBuffMod(playerBuffStat);
                         break;
 
                     default:
-                        pStats.ApplyAtkBuffMod();
+                        pStats.RemoveAtkBuffMod(playerBuffStat);
                         break;
                 }
             }
@@ -278,7 +410,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         else if (gameObject.tag == "Enemy")
         {
-            eStats.Attack = eOldStat;
+            eStats.Attack = enemyBuffStat;
         }
 
         Debug.Log("I am the attack from Power Return " + pStats.CurrentAttack);
@@ -287,6 +419,145 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     }
 
     #endregion
+
+    public void Debuff(float duration, float power, string[] stats)
+    {
+        if (gameObject.tag == "Player")
+        {
+            playerBuffStat = power;
+            Debug.Log("Old attack is " + playerBuffStat);
+            pStats.DebuffModifier(power);
+
+            foreach (string stat in stats)
+            {
+                switch (stat)
+                {
+                    case "Attack":
+                        pStats.ApplyAtkDebuffMod(power);
+                        break;
+
+                    case "Intelligence":
+                        pStats.ApplyInttDebuffMod(power);
+                        break;
+
+                    case "Armor":
+                        pStats.ApplyArmorDebuffMod(power);
+                        break;
+
+                    case "Speed":
+                        pStats.ApplySpeedDebuffMod(power);
+                        break;
+
+                    default:
+                        pStats.ApplyAtkDebuffMod(power);
+                        break;
+                }
+            }
+
+            isBuffed = true;
+        }
+        
+        else if (gameObject.tag == "Enemy")
+        {
+            enemyBuffStat = eStats.eAttack;
+            eStats.eAttack -= power;
+        }
+
+        StartCoroutine(Rebuff(duration, stats));
+    }
+
+    public void DeBuffContinuous(float power, string[] stats)
+    {
+        if (gameObject.tag == "Player")
+        {
+            playerBuffStat = power;
+            Debug.Log("Old attack is " + playerBuffStat);
+            pStats.DebuffModifier(power);
+
+            foreach (string stat in stats)
+            {
+                switch (stat)
+                {
+                    case "Attack":
+                        pStats.ApplyAtkDebuffMod(power);
+                        break;
+
+                    case "Intelligence":
+                        pStats.ApplyInttDebuffMod(power);
+                        break;
+
+                    case "Armor":
+                        pStats.ApplyArmorDebuffMod(power);
+                        break;
+
+                    case "Speed":
+                        pStats.ApplySpeedDebuffMod(power);
+                        break;
+
+                    default:
+                        pStats.ApplyAtkDebuffMod(power);
+                        break;
+                }
+            }
+
+            isBuffed = true;
+        }
+
+        else if (gameObject.tag == "Enemy")
+        {
+            enemyBuffStat = eStats.eAttack;
+            eStats.eAttack -= power;
+        }
+
+        StartCoroutine(Rebuff(999, stats));
+    }
+
+    public IEnumerator Rebuff(float durationR, string[] stats)
+    {
+        yield return new WaitForSeconds(durationR);
+
+        if (gameObject.tag == "Player")
+        {
+            pStats.BuffModifier(playerBuffStat);
+            Debug.Log("Buff Mod is " + pStats.buffMod);
+
+
+            foreach (string stat in stats)
+            {
+                switch (stat)
+                {
+                    case "Attack":
+                        pStats.RemoveAtkDebuffMod(playerBuffStat);
+                        break;
+
+                    case "Intelligence":
+                        pStats.RemoveInttDebuffMod(playerBuffStat);
+                        break;
+
+                    case "Armor":
+                        pStats.RemoveArmorDebuffMod(playerBuffStat);
+                        break;
+
+                    case "Speed":
+                        pStats.RemoveSpeedDebuffMod(playerBuffStat);
+                        break;
+
+                    default:
+                        pStats.RemoveAtkDebuffMod(playerBuffStat);
+                        break;
+                }
+            }
+        }
+
+        else if (gameObject.tag == "Enemy")
+        {
+            eStats.Attack += enemyBuffStat;
+        }
+
+        Debug.Log("I am the attack from Power Return " + pStats.CurrentAttack);
+        isBuffed = false;
+        StopCoroutine(PowerReturn(durationR, stats));
+    }
 
     #region Vulnerable
     public void Exposed(float duration)
@@ -305,7 +576,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     #endregion
 
     #region Healing
-    public void Heal(float duration, int power)
+    public void Heal(float duration, float power)
     {
         if (healable)
         {
@@ -316,7 +587,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         }
     }
 
-    public IEnumerator Healing(float durationR, int powerR)
+    public IEnumerator Healing(float durationR, float powerR)
     {
         for(int i=0; i <= healCounter; i++)
         {
@@ -337,6 +608,16 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         StopCoroutine(Healing(durationR, powerR));
     }
     #endregion
+
+    public void Cloak(float duration)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public IEnumerator Visible(float durationV)
+    {
+        throw new System.NotImplementedException();
+    }
 
 
     // Use this for initialization
@@ -452,5 +733,5 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
     }
 
-    
+
 }

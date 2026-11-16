@@ -5,9 +5,9 @@ using UnityEngine;
 public class PoisonTipped : MonoBehaviour, Special {
 
     private string specialButton = string.Empty;
-    public int poisonStr;
+    public float poisonStr;
     public float effectDuration;
-    public int cost = 0;
+    public float cost = 0;
     public float cooldown = 0;
     public bool cDActive = false;
     public bool isEnabled = false; 

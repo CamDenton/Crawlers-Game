@@ -5,10 +5,10 @@ using UnityEngine;
 public class ImplosiveArrow : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 100;
+    public float cost = 100;
     public GameObject arrowObj;
-    public int baseDamage = 0;
-    public int fullDamage;
+    public float baseDamage = 0;
+    public float fullDamage;
     public float cDown = 10;
     public bool cDActive = false;
     public bool isEnabled = true; 

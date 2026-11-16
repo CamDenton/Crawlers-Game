@@ -6,10 +6,10 @@ using UnityEngine.UI;
 public class VitalShot : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 30;
+    public float cost = 30;
     public GameObject arrowObj;
-    public int baseDamage = 0;
-    public int fullDamage;
+    public float baseDamage = 0;
+    public float fullDamage;
     public float vulnDura; 
     public float cDown = 3;
     public bool cDActive = false;

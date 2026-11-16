@@ -6,12 +6,12 @@ public class WBProjectile : MonoBehaviour {
     public WaveBreak parentWave;
     public string parentName = string.Empty;
     //public GameObject parentObj;
-    public int damage;
-    public int currentDamage;
-    public int waveForce; 
+    public float damage;
+    public float currentDamage;
+    public float waveForce; 
     Rigidbody projectileBody;
-    public int velocity;
-    public int speed;
+    public float velocity;
+    public float speed;
     
     // Use this for initialization
     void Start () {

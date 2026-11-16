@@ -5,11 +5,11 @@ using UnityEngine.AI;
 
 public class ImplodeEffect : MonoBehaviour {
 
-    public int atkPower;
+    public float atkPower;
     public float arwRadius;
     public float speed;
     public bool pull; 
-    public int pullTime;
+    public float pullTime;
     public float pullSpeed;
     public float pullSpeedMod; 
     public Rigidbody projectileBody; 

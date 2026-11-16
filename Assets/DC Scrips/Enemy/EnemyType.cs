@@ -6,14 +6,14 @@ using UnityEngine;
 public class EnemyType : ScriptableObject {
 
     public string enemyName;
-    public int enemyHealth;
-    public int enemyStamina;
-    public int enemyMana;
-    public int enemyAttack;
-    public int enemyArmor;
-    public int enemyIntelligence;
-    public int enemyWeight;
-    public int enemySpeed; 
+    public float enemyHealth;
+    public float enemyStamina;
+    public float enemyMana;
+    public float enemyAttack;
+    public float enemyArmor;
+    public float enemyIntelligence;
+    public float enemyWeight;
+    public float enemySpeed; 
 
 
 }

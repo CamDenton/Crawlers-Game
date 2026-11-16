@@ -5,8 +5,8 @@ using UnityEngine;
 public class RFW : MonoBehaviour, Special {
 
     private string specialButton = string.Empty;
-    public int cost = 50;
-    public int rallyPower = 0;
+    public float cost = 50;
+    public float rallyPower = 0;
     public float cooldown = 15;
     public float radius = 0;
     public bool cDActive = false;

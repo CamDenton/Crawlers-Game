@@ -9,9 +9,9 @@ public class PlayerClass : ScriptableObject
     public int currentLevel;
     public int maxLevel;
 
-    public int baseExp;
-    public int currentExp;
-    public int maxExp; 
+    public float baseExp;
+    public float currentExp;
+    public float maxExp; 
 
     public float baseHP;
     public float currentHP;

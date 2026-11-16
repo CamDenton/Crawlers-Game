@@ -6,13 +6,13 @@ using Rewired;
 public class MageWard : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 5;
+    public float cost = 5;
     public GameObject mWObj;
-    public int baseDamage = 5;
-    public int fullDamage;
+    public float baseDamage = 5;
+    public float fullDamage;
     public float cDown = 6;
     public bool cDActive = false;
-    public int specialSlot;
+    public float specialSlot;
     Vector3 parentPosition;
     public GameObject instaPoint;
     public PlayerStats stats;

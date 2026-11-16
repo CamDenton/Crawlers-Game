@@ -9,7 +9,7 @@ public class HomingArrow : MonoBehaviour {
     public NavMeshAgent arrowNav;
     Rigidbody projectileBody;
     public float velocity = 30;
-    public int damage = 0;
+    public float damage = 0;
     public bool targeting;
     public GameObject target;
     public GameObject collObj;

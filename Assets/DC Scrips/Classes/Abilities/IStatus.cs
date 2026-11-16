@@ -28,38 +28,42 @@ public interface ICloakable
 
 public interface IBurnable
 {
-    void Burn(float duration, int power);
-    IEnumerator Burning(float durationR, int powerR);
+    void Burn(float duration, float power);
+    void BurnContinuous(float power);
+    IEnumerator Burning(float durationR, float powerR);
     
 }
 
 public interface IFreezeable
 {
     void Freeze(float duration);
-    IEnumerator Defrost(float durationR);
+    IEnumerator Unfreeze(float durationR);
 }
 
 public interface IPoisonable
 {
-    void Poison(float duration, int power);
-    IEnumerator Curing(float durationR, int powerR); 
+    void Poison(float duration, float power);
+    void PoisonContinuous(float power);
+    IEnumerator Curing(float durationR, float powerR); 
 }
 
 public interface IPowerable
 {
-    void PowerUp(float duration, int power, string[] stats);
+    void PowerUp(float duration, float power, string[] stats);
+    void PowerUpContinuous(float power, string[] stats);
     IEnumerator PowerReturn(float durationR, string[] stats);
 }
 
 public interface IDebuffable
 {
-    void Debuff(float duration, int power, string[] stat);
+    void Debuff(float duration, float power, string[] stats);
+    void DeBuffContinuous(float power, string[] stats);
     IEnumerator Rebuff(float durationR, string[] stats);
 }
 
 public interface IHealable
 {
-    void Heal(float duration, int power);
-    IEnumerator Healing(float durationR, int powerR);
+    void Heal(float duration, float power);
+    IEnumerator Healing(float durationR, float powerR);
 
 }

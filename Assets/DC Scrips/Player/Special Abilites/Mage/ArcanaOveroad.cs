@@ -6,13 +6,13 @@ using Rewired;
 public class ArcanaOveroad : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 70;
+    public float cost = 70;
     public GameObject aObj;
-    public int baseDamage = 10;
-    public int fullDamage;
+    public float baseDamage = 10;
+    public float fullDamage;
     public float cDown = 6;
     public bool cDActive = false;
-    public int specialSlot;
+    public float specialSlot;
     Vector3 parentPosition;
     public GameObject instaPoint;
     public PlayerStats stats;
@@ -27,7 +27,7 @@ public class ArcanaOveroad : MonoBehaviour, Special {
     public string currentEffect = null;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
 
     public int playerID;
     public GameObject pidArray;

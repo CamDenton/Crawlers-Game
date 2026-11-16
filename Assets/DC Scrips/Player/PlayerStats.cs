@@ -9,26 +9,31 @@ public class PlayerStats : MonoBehaviour {
     public string playerClass = string.Empty;
     public float playerCurrentHealth;
     protected float playerMaxHealth = 0;
-    protected int playerArmor = 0;
+    protected float playerArmor = 0;
     public float playerCurrentStamina = 0;
     public float playerMaxStamina = 0;
     public float playerCurrentMana = 0;
     public float playerMaxMana = 0;
-    protected int playerBaseIntelligence = 0;
-    protected int playerCurrentIntelligence = 0;
-    protected int playerBaseAttack = 0;
-    public int playerCurrentAttack = 0;
-    public int playerFinalDmg; 
-    public int weapAtt;
-    public int weapIntt;
-    public int armorInt;
-    public int weightInt;
-    public int buffMod = 0; 
-    int atkbuffMod = 0;
-    int intBuffMod = 0;
-    int armBuffMod = 0;
-    int speedBuffMod = 0; 
-    protected int playerWeight = 0;
+    protected float playerBaseIntelligence = 0;
+    protected float playerCurrentIntelligence = 0;
+    protected float playerBaseAttack = 0;
+    public float playerCurrentAttack = 0;
+    public float playerFinalDmg; 
+    public float weapAtt;
+    public float weapIntell;
+    public float armorF;
+    public float weightF;
+    public float buffMod = 0;
+    public float debuffMod = 0;
+    float atkbuffMod = 0;
+    float intBuffMod = 0;
+    float armBuffMod = 0;
+    float atkDebuffMod = 0;
+    float intDebuffMod = 0;
+    float armDeBuffMod = 0;
+    float speedBuffMod = 0;
+    float speedDebuffMod = 0;
+    protected float playerWeight = 0;
     public float playerSpeed = 0;
     public bool usesAtk;
     public bool usesInt; 
@@ -48,7 +53,7 @@ public class PlayerStats : MonoBehaviour {
         playerMaxMana = playerClassType.MaxMana;
         playerCurrentMana = playerMaxMana;
         playerBaseIntelligence = playerClassType.Intelligence;
-        playerCurrentIntelligence = playerBaseIntelligence + weapIntt;
+        playerCurrentIntelligence = playerBaseIntelligence + weapIntell;
         playerBaseAttack = playerClassType.Attack;
         playerCurrentAttack = playerBaseAttack + weapAtt;
         playerWeight = playerClassType.Weight;
@@ -58,13 +63,13 @@ public class PlayerStats : MonoBehaviour {
 
     private void Update()
     {
-        playerCurrentIntelligence = playerBaseIntelligence + weapIntt + intBuffMod;
-        playerCurrentAttack = playerBaseAttack + weapAtt + atkbuffMod;
-        playerArmor = playerClassType.Armor + armorInt + armBuffMod;
-        playerSpeed = playerClassType.Speed + speedBuffMod;
-        playerWeight = playerClassType.Weight + weightInt;
-        
-        if(usesAtk)
+        playerCurrentIntelligence = playerBaseIntelligence + weapIntell + intBuffMod - intDebuffMod;
+        playerCurrentAttack = playerBaseAttack + weapAtt + atkbuffMod - atkDebuffMod;
+        playerArmor = playerClassType.Armor + armorF + armBuffMod - armDeBuffMod;
+        playerWeight = playerClassType.Weight + weightF;
+        playerSpeed = Mathf.Max(playerClassType.Speed - playerWeight + speedBuffMod - speedDebuffMod, 0);
+
+        if (usesAtk)
         {
             playerFinalDmg = CurrentAttack;
         }
@@ -76,7 +81,7 @@ public class PlayerStats : MonoBehaviour {
 
         else if(usesInt && usesAtk)
         {
-            playerFinalDmg = CurrentAttack + CurrentIntelligence; 
+            playerFinalDmg = (CurrentAttack /2) + (CurrentIntelligence/2); 
         }
 
         if(CurrentMana < MaxMana & !recoveringMana & !concentrating)
@@ -134,7 +139,7 @@ public class PlayerStats : MonoBehaviour {
         set { playerMaxHealth = value; }
     }
 
-    public int Armor
+    public float Armor
     {
         get { return playerArmor; }
         set { playerArmor = value; }
@@ -164,31 +169,31 @@ public class PlayerStats : MonoBehaviour {
         set { playerMaxMana = value; }
     }
 
-    public int BaseIntelligence
+    public float BaseIntelligence
     {
         get { return playerBaseIntelligence; }
         set { playerBaseIntelligence = value; }
     }
 
-    public int CurrentIntelligence
+    public float CurrentIntelligence
     {
         get { return playerCurrentIntelligence; }
         set { playerCurrentIntelligence = value; }
     }
 
-    public int BaseAttack
+    public float BaseAttack
     {
         get { return playerBaseAttack; }
         set { playerBaseAttack = value; }
     }
 
-    public int CurrentAttack
+    public float CurrentAttack
     {
         get { return playerCurrentAttack;  }
         set { playerCurrentAttack = value; }
     }
 
-    public int Weight
+    public float Weight
     {
         get { return playerWeight; }
         set { playerWeight = value; }
@@ -200,60 +205,128 @@ public class PlayerStats : MonoBehaviour {
         set { playerSpeed = value; }
     }
 
-    public void BuffModifier(int buff)
+    public void BuffModifier(float buff)
     {
         buffMod = buff;
     }
 
-    public void ChangeAttack(int modifier)
+    public void DebuffModifier(float debuff)
+    {
+        debuffMod = debuff;
+    }
+
+    public void ChangeAttack(float modifier)
     {
         weapAtt = modifier;
     }
 
-    public void ChangeIntelligence(int modifier)
+    public void ChangeIntelligence(float modifier)
     {
-        weapIntt = modifier;
+        weapIntell = modifier;
     }
 
-    public void ChangeStamina(int modifier)
+    public void ChangeStamina(float modifier)
     {
         CurrentStamina = CurrentStamina - modifier; 
     }
 
-    public void ChangeMana(int modifier)
+    public void ChangeMana(float modifier)
     {
         CurrentMana = CurrentMana - modifier;
     }
 
-    public void ChangeArmor(int modifier)
+    public void ChangeArmor(float modifier)
     {
-        armorInt = modifier;
+        armorF = modifier;
     }
 
-    public void ChangeWeight(int modifier)
+    public void ChangeWeight(float modifier)
     {
-        weightInt = modifier; 
+        weightF = modifier; 
     }
 
-    public void ApplyAtkBuffMod()
+    public void ApplyAtkBuffMod(float mod)
     {
-        atkbuffMod = buffMod;
+        atkbuffMod += mod;
 
     }
 
-    public void ApplyInttBuffMod()
+    public void ApplyInttBuffMod(float mod)
     {
-        intBuffMod = buffMod;
+        intBuffMod += mod;
     }
 
-    public void ApplyArmorBuffMod()
+    public void ApplyArmorBuffMod(float mod)
     {
-        armBuffMod = buffMod; 
+        armBuffMod += mod;
     }
 
-    public void ApplySpeedBuffMod()
+    public void ApplySpeedBuffMod(float mod)
     {
-        speedBuffMod = buffMod; 
+        speedBuffMod += mod;
+    }
+
+    public void RemoveAtkBuffMod(float mod)
+    {
+        atkbuffMod -= mod;
+
+    }
+
+    public void RemoveInttBuffMod(float mod)
+    {
+        intBuffMod -= mod;
+    }
+
+    public void RemoveArmorBuffMod(float mod)
+    {
+        armBuffMod -= mod;
+    }
+
+    public void RemoveSpeedBuffMod(float mod)
+    {
+        speedBuffMod -= mod;
+    }
+
+    public void ApplyAtkDebuffMod(float mod)
+    {
+        atkDebuffMod += mod;
+
+    }
+
+    public void ApplyInttDebuffMod(float mod)
+    {
+        intDebuffMod += mod;
+    }
+
+    public void ApplyArmorDebuffMod(float mod)
+    {
+        armDeBuffMod += mod;
+    }
+
+    public void ApplySpeedDebuffMod(float mod)
+    {
+        speedDebuffMod += mod;
+    }
+
+    public void RemoveAtkDebuffMod(float mod)
+    {
+        atkDebuffMod -= mod;
+
+    }
+
+    public void RemoveInttDebuffMod(float mod)
+    {
+        intDebuffMod -= mod;
+    }
+
+    public void RemoveArmorDebuffMod(float mod)
+    {
+        armDeBuffMod -= mod;
+    }
+
+    public void RemoveSpeedDebuffMod(float mod)
+    {
+        speedDebuffMod -= mod;
     }
 
     public void RecoverStamina()

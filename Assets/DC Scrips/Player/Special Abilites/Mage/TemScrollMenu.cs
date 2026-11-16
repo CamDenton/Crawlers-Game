@@ -30,9 +30,12 @@ public class TemScrollMenu : MonoBehaviour
                 scrollText.text = "Scroll of Infernos";
                 break;
             case 4:
-                scrollText.text = "Scroll of Rejuvenation";
+                scrollText.text = "Scroll of Toxic Growth";
                 break;
             case 5:
+                scrollText.text = "Scroll of Rejuvenation";
+                break;
+            case 6:
                 scrollText.text = "Scroll of Fracturing";
                 break;
         }

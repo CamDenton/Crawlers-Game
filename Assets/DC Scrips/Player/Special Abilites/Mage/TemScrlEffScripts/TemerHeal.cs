@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class TemerHeal : MonoBehaviour
 {
-    public int hPower;
+    public float hPower;
     public float radius;
     public float hDuration; 
     public LayerMask layer;

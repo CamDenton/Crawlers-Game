@@ -6,7 +6,7 @@ public class ProjColl : MonoBehaviour {
 
     public GameObject homingParent;
     public HomingArrow homeScr; 
-    public int attNum; 
+    public float attNum; 
 
 	// Use this for initialization
 	void Start () {

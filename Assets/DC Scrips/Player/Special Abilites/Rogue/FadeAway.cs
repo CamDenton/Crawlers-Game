@@ -6,7 +6,7 @@ public class FadeAway : MonoBehaviour, Special {
 
 
     private string specialButton = string.Empty;
-    public int cost = 0;
+    public float cost = 0;
     public float cooldown = 0;
     public bool cDActive = false;
     public PlayerStats stats;

@@ -6,7 +6,7 @@ using UnityEngine.AI;
 
 public class PlayerRangedAttack : MonoBehaviour {
 
-    public int attackInt;
+    public float attackF;
     Animator anim;
     public bool canFire; 
     public bool hasFired = false;
@@ -21,7 +21,7 @@ public class PlayerRangedAttack : MonoBehaviour {
     public string currentEffect = null;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
     public AudioSource swingSound;
 
 
@@ -38,9 +38,9 @@ public class PlayerRangedAttack : MonoBehaviour {
     {
         parentPosition = instaPoint.transform.position;
         stats = gameObject.GetComponent<PlayerStats>();
-        attackInt = stats.playerFinalDmg;
+        attackF = stats.playerFinalDmg;
         Debug.Log(hasFired);
-        Debug.Log(attackInt);
+        Debug.Log(attackF);
         if (canFire)
         {
             Fire();
@@ -61,7 +61,7 @@ public class PlayerRangedAttack : MonoBehaviour {
         swingSound.Play();
         newProjectile = Instantiate(projectile, parentPosition, instaPoint.transform.rotation);
         newProjectile.GetComponent<StandardProjectile>().endLocation = hitLocation;
-        newProjectile.GetComponent<StandardProjectile>().damage = attackInt;
+        newProjectile.GetComponent<StandardProjectile>().damage = attackF;
         newProjectile.GetComponent<StandardProjectile>().currentEffect = currentEffect;
         newProjectile.GetComponent<StandardProjectile>().effectDuration = effectDuration;
         newProjectile.GetComponent<StandardProjectile>().effectStrength = effectStrength;
@@ -90,9 +90,9 @@ public class PlayerRangedAttack : MonoBehaviour {
         effectStrength = strength;
     }
 
-    public void ChangeEffectDamage(int damamge)
+    public void ChangeEffectDamage(float damage)
     {
-        effectDamage = damamge;
+        effectDamage = damage;
     }
 
     private void OnDrawGizmos()

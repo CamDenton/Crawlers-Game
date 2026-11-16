@@ -5,13 +5,13 @@ using UnityEngine;
 public class AOProjectile : MonoBehaviour {
 
     public string parentName = string.Empty;
-    public int damage;
-    public int currentDamage;
-    public int timedDmg; 
+    public float damage;
+    public float currentDamage;
+    public float timedDmg; 
     public string currentEffect;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
     Rigidbody projectileBody;
     public float velocity;
     public Vector3 endLocation;

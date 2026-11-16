@@ -6,7 +6,7 @@ public class TemerBurnEff : MonoBehaviour
 {
     public float duration;
     public float radius;
-    public int power; 
+    public float power; 
     public LayerMask layer;
 
     // Use this for initialization
@@ -15,9 +15,9 @@ public class TemerBurnEff : MonoBehaviour
 
         duration = Random.Range(4, 8);
         radius = 5f;
-        power = 1; 
+        power = 1;
 
-        InvokeRepeating("startBurn", 0, 3);
+        startBurn();
     }
 
     // Update is called once per frame

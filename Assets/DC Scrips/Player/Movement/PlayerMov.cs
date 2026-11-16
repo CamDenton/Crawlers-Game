@@ -180,6 +180,10 @@ public class PlayerMov : PlayerMovBase {
 
     private void OnDrawGizmos()
     {
+        if(groundCheck == null)
+        {
+            return;
+        }
         Gizmos.DrawSphere(groundCheck.transform.position, GroundRadius);
     }
 

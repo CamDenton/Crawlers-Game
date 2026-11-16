@@ -5,13 +5,13 @@ using UnityEngine;
 public class PariShot : MonoBehaviour, Special {
 
     public string specialButton = string.Empty;
-    public int cost = 50;
+    public float cost = 50;
     public GameObject arrowObj;
-    public int baseDamage = 10;
-    public int fullDamage;
+    public float baseDamage = 10;
+    public float fullDamage;
     public float cDown = 3;
     public bool cDActive = false;
-    public int specialSlot; 
+    public float specialSlot; 
     Vector3 parentPosition;
     public GameObject instaPoint;
     public PlayerStats stats;
@@ -26,7 +26,7 @@ public class PariShot : MonoBehaviour, Special {
     public string currentEffect = null;
     public float effectDuration;
     public float effectStrength;
-    public int effectDamage;
+    public float effectDamage;
 
     public void Activate()
     {

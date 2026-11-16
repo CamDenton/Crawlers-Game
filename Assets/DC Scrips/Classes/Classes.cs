@@ -6,16 +6,16 @@ using UnityEngine;
 public class Classes : ScriptableObject {
     public string playerName = string.Empty;
     public string className;
-    public int currentHealth = 0;
-    public int maxHealth = 0;
-    public int armor = 0;
-    public int currentStamina = 0;
-    public int maxStamina = 0;
-    public int currentMana = 0;
-    public int maxMana = 0;
-    public int attack = 0;
-    public int intelligence = 0;
-    public int weight = 0;
+    public float currentHealth = 0;
+    public float maxHealth = 0;
+    public float armor = 0;
+    public float currentStamina = 0;
+    public float maxStamina = 0;
+    public float currentMana = 0;
+    public float maxMana = 0;
+    public float attack = 0;
+    public float intelligence = 0;
+    public float weight = 0;
     public float speed = 0;
 
 
@@ -31,61 +31,61 @@ public class Classes : ScriptableObject {
 
     }
 
-    public int CurrentHealth
+    public float CurrentHealth
     {
         get { return currentHealth; }
         set { currentHealth = value; }
     }
 
-    public int MaxHealth
+    public float MaxHealth
     {
         get { return maxHealth; }
         set { maxHealth = value; }
     }
 
-    public int Armor
+    public float Armor
     {
         get { return armor; }
         set { armor = 0; }
     }
 
-    public int CurrentStamina
+    public float CurrentStamina
     {
         get { return currentStamina; }
         set { currentStamina = value; }
     }
 
-    public int MaxStamina
+    public float MaxStamina
     {
         get { return maxStamina; }
         set { maxStamina = value; }
     }
 
-    public int CurrentMana
+    public float CurrentMana
     {
         get { return currentMana; }
         set { currentMana = value; }
     }
 
-    public int MaxMana
+    public float MaxMana
     {
         get { return maxMana; }
         set { maxMana = value; }
     }
 
-    public int Attack
+    public float Attack
     {
         get { return attack; }
         set { attack = value; }
     }
 
-    public int Intelligence
+    public float Intelligence
     {
         get { return intelligence; }
         set { intelligence = value; }
     }
 
-    public int Weight
+    public float Weight
     {
         get { return weight; }
         set { weight = value; }
