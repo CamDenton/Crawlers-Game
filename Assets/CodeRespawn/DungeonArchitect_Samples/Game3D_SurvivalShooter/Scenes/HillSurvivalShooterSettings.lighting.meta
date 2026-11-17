@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ee93ef6541e4f4e4eb3f3ed814fff3e9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 53895
+  packageName: Dungeon Architect
+  packageVersion: 1.23.0
+  assetPath: Assets/CodeRespawn/DungeonArchitect_Samples/Game3D_SurvivalShooter/Scenes/HillSurvivalShooterSettings.lighting
+  uploadId: 950328

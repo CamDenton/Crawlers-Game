@@ -7,7 +7,7 @@ using Rewired;
 public class CamConAltV2 : MonoBehaviour
 {
     [Header("Tracking Target")]
-    [SerializeField] private Transform target; // Drag your player here
+    [SerializeField] private Transform target;
 
     [Header("Distance & Positioning")]
     [SerializeField] private float distance = 5.0f;

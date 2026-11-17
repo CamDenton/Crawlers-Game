@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: d287f9224076490cb267aa10364d63f9
+timeCreated: 1734324077
+AssetOrigin:
+  serializedVersion: 1
+  productId: 53895
+  packageName: Dungeon Architect
+  packageVersion: 1.23.0
+  assetPath: Assets/CodeRespawn/DungeonArchitect/Scripts/Core/Dungeon/Layout/DungeonLayoutData.cs
+  uploadId: 950328

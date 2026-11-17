@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bef0609de1db2324d93fec63acee6d84
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 53895
+  packageName: Dungeon Architect
+  packageVersion: 1.23.0
+  assetPath: Assets/CodeRespawn/DungeonArchitect_Samples/DemoBuilder_SnapGridFlow_NonRepeatingRooms/SGF_NonRepeatingRoomsSettings.lighting
+  uploadId: 950328

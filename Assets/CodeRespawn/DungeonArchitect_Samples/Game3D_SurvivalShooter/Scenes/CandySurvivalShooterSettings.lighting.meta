@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d0bc5e451deb47c4283cc921230228b2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 53895
+  packageName: Dungeon Architect
+  packageVersion: 1.23.0
+  assetPath: Assets/CodeRespawn/DungeonArchitect_Samples/Game3D_SurvivalShooter/Scenes/CandySurvivalShooterSettings.lighting
+  uploadId: 950328

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4c8acc63c76a252449b8e8ca26f8f993
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 53895
+  packageName: Dungeon Architect
+  packageVersion: 1.23.0
+  assetPath: Assets/CodeRespawn/DungeonArchitect_Samples/Misc_Examples/Scenes/ThemeGraph_MultiNode_DemoSettings.lighting
+  uploadId: 950328
