@@ -1,10 +1,11 @@
-﻿using System.Collections;
+﻿using Rewired;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PoisonTipped : MonoBehaviour, Special {
 
-    private string specialButton = string.Empty;
+    [SerializeField] PlayerReferences playerRefs;
     public float poisonStr;
     public float effectDuration;
     public float cost = 0;
@@ -17,6 +18,7 @@ public class PoisonTipped : MonoBehaviour, Special {
     public PlayerStats stats;
     public GameObject effect;
     public Animator anim;
+    Player rePlayer;
     PoisonTipped pTipAbility; 
 
     public void Activate()
@@ -54,19 +56,13 @@ public class PoisonTipped : MonoBehaviour, Special {
         cost = 60;
         cooldown = 10;
         effectDuration = 5;
-        playerController = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        playerController = playerRefs.controller;
+        anim = playerRefs.anim;
         pTipAbility = GetComponent<PoisonTipped>();
 
-        if (gameObject.GetComponent<PlayerMov>())
-        {
-            specialButton = "SpecialP1";
-        }
-
-        else if (gameObject.GetComponent<PlayerMovP2>())
-        {
-            specialButton = "SpecialP2";
-        }
+       
 
     }
 	
@@ -78,7 +74,7 @@ public class PoisonTipped : MonoBehaviour, Special {
         stats = gameObject.GetComponent<PlayerStats>();
         poisonStr = stats.CurrentAttack / 4;
 
-        if (Input.GetButtonDown(specialButton) && stats.CurrentStamina >= cost && cDActive == false && isEnabled)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled)
         {
             anim.SetBool("Special 2", true);
             //Activate();

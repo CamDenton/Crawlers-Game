@@ -7,10 +7,22 @@ public class TemScrollMenu : MonoBehaviour
     public TextMeshProUGUI scrollText;
     public TemerScrollPack temPack;
     public int currentScroll;
+
+    public CanvasGroup tsCanvas;
+
+    public bool tsActive = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if(tsActive)
+        {
+            tsCanvas.alpha = 1;
+        }
+
+        else
+        {
+            tsCanvas.alpha = 0;
+        }
     }
 
     // Update is called once per frame

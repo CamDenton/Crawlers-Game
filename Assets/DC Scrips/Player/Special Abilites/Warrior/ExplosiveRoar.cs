@@ -5,7 +5,7 @@ using Rewired;
 
 public class ExplosiveRoar : MonoBehaviour, Special
 {
-    private string specialButton = string.Empty;
+    PlayerReferences playerRefs;
     string currentEffect;
     public float effectDuration;
     float effectStrength; 
@@ -26,10 +26,7 @@ public class ExplosiveRoar : MonoBehaviour, Special
     public GameObject effect;
     public bool isEnabled = false;
 
-    public int playerID;
-    public GameObject pidArray;
     public Player rePlayer;
-    public PlayerIdArrays ids;
     public Vector3 moveVector;
 
 
@@ -92,15 +89,14 @@ public class ExplosiveRoar : MonoBehaviour, Special
 
     void Start()
     {
-        playerController = gameObject.GetComponent<CharacterController>();
+        playerRefs = GetComponent<PlayerReferences>();
+        stats = playerRefs.stats;
+        playerController = playerRefs.controller;
         playerV = transform.position + playerController.center;
-        anim = GetComponent<Animator>();
-        weapon = gameObject.GetComponentInChildren<PlayerAttack>();
+        anim = playerRefs.anim;
+        weapon = playerRefs.attack;
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+        rePlayer = playerRefs.rePlayer;
 
     }
 
@@ -109,7 +105,6 @@ public class ExplosiveRoar : MonoBehaviour, Special
         playerV = transform.position + playerController.center;
         playerV_2 = transform.position; 
         direction = transform.forward;
-        stats = gameObject.GetComponent<PlayerStats>();
         currentEffect = weapon.currentEffect;
         effectDuration = weapon.effectDuration;
         effectStrength = weapon.effectStrength;

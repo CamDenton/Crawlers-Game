@@ -21,10 +21,8 @@ public class WaveBreak : MonoBehaviour, Special {
     public Animator anim;
     public bool isEnabled = false;
 
-    public int playerID;
-    public GameObject pidArray;
+    public PlayerReferences playerRefs;
     public Player rePlayer;
-    public PlayerIdArrays ids;
     public Vector3 moveVector;
 
 
@@ -59,23 +57,20 @@ public class WaveBreak : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        
-        playerControl = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+        playerRefs = GetComponent<PlayerReferences>();
+        playerControl = playerRefs.controller;
+        anim = playerRefs.anim;
+        rePlayer = playerRefs.rePlayer;
 
     }
 	
 	// Update is called once per frame
 	void Update () {
         parentPosition = instaPoint.transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
         fullDamage = baseDamage + (stats.playerFinalDmg);
 
-        if (rePlayer.GetButton("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled == true)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled == true)
         {
             anim.SetBool("Special 2", true);
         }

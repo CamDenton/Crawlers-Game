@@ -30,12 +30,14 @@ public class CamConAltV2 : MonoBehaviour
 
     [SerializeField] private GameObject playerObj;
     [SerializeField] private CharacterController playerController;
-    [SerializeField] private Animator anim; 
+    [SerializeField] private Animator anim;
+    [SerializeField] private WorldHandler world;
+    [SerializeField] private int cameraNumberSlot;
+    [SerializeField] private PlayerReferences playerRefs;
 
-    public int playerID;
-    public GameObject pidArray;
+
     public Player rePlayer;
-    public PlayerIdArrays ids;
+
 
     public int currentPosition;
     public GameObject viewCone;
@@ -57,10 +59,10 @@ public class CamConAltV2 : MonoBehaviour
         rotationX = angles.y;
         rotationY = angles.x;
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+
+        CameraSetup();
+        rePlayer = playerRefs.rePlayer;
+        
 
         lockingOn = false;
         view = viewCone.GetComponent<PlyrViewPort>();
@@ -71,7 +73,14 @@ public class CamConAltV2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (playerObj == null)
+        {
+            CameraSetup();
+        }
+
+
         eneInView = view.coll;
+        
         if (rePlayer.GetButtonDown("LockOn") && !lockingOn)
         {
             LockOnStart();
@@ -87,6 +96,7 @@ public class CamConAltV2 : MonoBehaviour
         {
             freeCamera();
         }
+        
     }
 
     private void LateUpdate()
@@ -123,6 +133,39 @@ public class CamConAltV2 : MonoBehaviour
             distance = Mathf.Clamp(distance, minDistance, maxDistance);
         }
 
+    }
+    public void CameraSetup()
+    {
+            switch (cameraNumberSlot)
+            {
+                case 1:
+                    playerObj = world.players[0];
+                    playerRefs = playerObj.GetComponent<PlayerReferences>();
+                    viewCone = playerRefs.viewCone;
+                    target = playerObj.transform;
+                    break;
+                case 2:
+                    playerObj = world.players[1];
+                    playerRefs = playerObj.GetComponent<PlayerReferences>();
+                    viewCone = playerRefs.viewCone;
+                    target = playerObj.transform;
+                    break;
+                case 3:
+                    playerObj = world.players[2];
+                    playerRefs = playerObj.GetComponent<PlayerReferences>();
+                    viewCone = playerRefs.viewCone;
+                    target = playerObj.transform;
+                    break;
+                case 4:
+                    playerObj = world.players[3];
+                    playerRefs = playerObj.GetComponent<PlayerReferences>();
+                    viewCone = playerRefs.viewCone;
+                    target = playerObj.transform;
+                    break;
+                default:
+                    break;
+            }
+        
     }
 
     public void LockOnStart()

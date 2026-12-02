@@ -13,6 +13,7 @@ public class PSProjectile : MonoBehaviour {
     public float effectDamage;
     Rigidbody projectileBody;
     public float velocity;
+    public Vector3 endLocation; 
     public AudioSource shotSound;
 
     // Use this for initialization
@@ -21,12 +22,12 @@ public class PSProjectile : MonoBehaviour {
         velocity = 75; 
         projectileBody = GetComponent<Rigidbody>();
         currentDamage = damage;
-        projectileBody.AddRelativeForce(transform.TransformDirection(Vector3.forward) * velocity, ForceMode.Impulse);
+        //projectileBody.AddRelativeForce(transform.TransformDirection(Vector3.forward) * velocity, ForceMode.Impulse);
     }
 	
 	// Update is called once per frame
 	void Update () {
-        projectileBody.GetComponentInChildren<Rigidbody>().linearVelocity = projectileBody.transform.forward * velocity;
+        projectileBody.transform.position = Vector3.MoveTowards(projectileBody.transform.position, endLocation, velocity * Time.deltaTime);
     }
 
     void OnTriggerEnter(Collider coll)
@@ -36,7 +37,7 @@ public class PSProjectile : MonoBehaviour {
 
 
         {
-            coll.gameObject.GetComponent<EnemyDamage>().Hit(currentDamage);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage);
             Debug.Log("I have hit  " + coll);
 
             switch (currentEffect)

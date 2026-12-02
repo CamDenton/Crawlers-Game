@@ -26,10 +26,8 @@ public class IngressDive : MonoBehaviour, Special {
     public LayerMask layer;
     public bool isEnabled = false;
 
-    public int playerID;
-    public GameObject pidArray;
     public Player rePlayer;
-    public PlayerIdArrays ids;
+    public PlayerReferences playerRefs;
 
 
 
@@ -86,20 +84,18 @@ public class IngressDive : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        playerController = gameObject.GetComponent<CharacterController>();
+        playerRefs = GetComponent<PlayerReferences>();
+        playerController = playerRefs.controller;
         playerV = transform.position + playerController.center;
-        anim = GetComponent<Animator>();
-        weapon = gameObject.GetComponentInChildren<PlayerAttack>();
+        anim = playerRefs.anim;
+        weapon = playerRefs.attack;
         impactRadius = 20;
         cooldown = 0;
         cost = 60;
         leapForce = 9f;
         forwardLeapForce = 20f;
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+        rePlayer = playerRefs.rePlayer;
 
     }
 	
@@ -107,7 +103,7 @@ public class IngressDive : MonoBehaviour, Special {
 	void Update () {
         playerV = transform.position + playerController.center;
         playerV_2 = transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
         iDamage = stats.playerFinalDmg;
 
         if(leaping == true)

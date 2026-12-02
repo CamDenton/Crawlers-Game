@@ -6,6 +6,7 @@ using Rewired;
 public class playerAnim : PlayerAnimBase {
     Animator anim;
     public string currentAnimationClip;
+    public PlayerReferences playerRefs;
     public int playerID; 
     public PlayerAttack attack;
     public PlayerRangedAttack rangedAttack;
@@ -21,24 +22,23 @@ public class playerAnim : PlayerAnimBase {
 
     // Use this for initialization
     void Start () {
-        anim = gameObject.GetComponent<Animator>();
-        attack = gameObject.GetComponentInChildren<PlayerAttack>();
-        rangedAttack = gameObject.GetComponent<PlayerRangedAttack>();
+        playerRefs = GetComponent<PlayerReferences>();
+        anim = playerRefs.anim;
+        attack = playerRefs.attack;
+        rangedAttack = playerRefs.rangedAttack;
         attackTrail = gameObject.GetComponentInChildren<TrailRenderer>();
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
-        playerCombat = gameObject.GetComponent<PlayerCombat>();
-        controller = gameObject.GetComponent<CharacterController>();
+        playerCombat = playerRefs.combat;
+        controller = playerRefs.controller;
+        rePlayer = playerRefs.rePlayer;
 
     }
 	
 	// Update is called once per frame
 	void Update () {
 
-        stats = GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
+        Debug.Log("The Player is" + rePlayer.descriptiveName);
         anim.SetFloat("Direction", rePlayer.GetAxis("MoveHorizontal"));
         anim.SetFloat("Speed", controller.velocity.sqrMagnitude);
         Debug.Log("The current state is " + currentAnimationClip);

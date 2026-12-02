@@ -1,27 +1,32 @@
-﻿using System.Collections;
+﻿using Rewired;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PariShot : MonoBehaviour, Special {
 
-    public string specialButton = string.Empty;
+    [SerializeField] PlayerReferences playerRefs;
     public float cost = 50;
     public GameObject arrowObj;
     public float baseDamage = 10;
     public float fullDamage;
     public float cDown = 3;
     public bool cDActive = false;
+    [SerializeField] bool canFire;
     public float specialSlot; 
     Vector3 parentPosition;
     public GameObject instaPoint;
     public PlayerStats stats;
     public Vector3 instOffset;
+    [SerializeField] Vector3 instaPointFwd;
+    [SerializeField] Vector3 hitLocation;
     CharacterController playerControl;
     GameObject newProjectile;
     public Animator anim;
     PlayerAttack pAttack;
     public bool isEnabled;
     public LayerMask layer;
+    Player rePlayer;
 
     public string currentEffect = null;
     public float effectDuration;
@@ -58,13 +63,23 @@ public class PariShot : MonoBehaviour, Special {
         }
         Debug.Log("Current Effect is " + currentEffect);
 
+        RaycastHit hit;
+
+        instaPointFwd = instaPoint.transform.forward;
+        instaPointFwd.y = 0;
+        Vector3 iPFlatFwd = instaPointFwd.normalized;
+        Physics.Raycast(instaPoint.transform.position, iPFlatFwd, out hit, 1000, layer);
+        hitLocation = hit.point;
+
         newProjectile = Instantiate(arrowObj, parentPosition, instaPoint.transform.rotation);
+        newProjectile.GetComponentInChildren<PSProjectile>().endLocation = hitLocation;
         newProjectile.GetComponentInChildren<PSProjectile>().damage = fullDamage;
         newProjectile.GetComponentInChildren<PSProjectile>().currentEffect = currentEffect;
         newProjectile.GetComponentInChildren<PSProjectile>().effectDuration = effectDuration;
         newProjectile.GetComponentInChildren<PSProjectile>().effectStrength = effectStrength;
         newProjectile.GetComponentInChildren<PSProjectile>().effectDamage = effectDamage;
-        anim.SetBool("Special 1", false);
+        anim.SetBool("Special", false);
+        canFire = false;
         cDActive = true;
         StartCoroutine(Ongoing(cDown));
     }
@@ -85,19 +100,12 @@ public class PariShot : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        playerControl = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
-        pAttack = GetComponentInChildren<PlayerAttack>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        playerControl = playerRefs.controller;
+        anim = playerRefs.anim;
+        pAttack = playerRefs.attack;
 
-        if (gameObject.GetComponent<PlayerMov>() && isEnabled)
-        {
-            specialButton = "SpecialP1";
-        }
-
-        else if (gameObject.GetComponent<PlayerMovP2>() && isEnabled)
-        {
-            specialButton = "SpecialP2";
-        }
     }
 	
 	// Update is called once per frame
@@ -106,9 +114,9 @@ public class PariShot : MonoBehaviour, Special {
         stats = gameObject.GetComponent<PlayerStats>();
         fullDamage = baseDamage + (stats.CurrentAttack / 2);
 
-        if (Input.GetButtonDown(specialButton) && stats.CurrentStamina >= cost && cDActive == false)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false)
         {
-            anim.SetBool("Special 1", true);
+            anim.SetBool("Special", true);
             //Activate();
         }
 
@@ -116,5 +124,15 @@ public class PariShot : MonoBehaviour, Special {
         {
 
         }
+
+        if (canFire)
+        {
+            Activate();
+        }
+    }
+
+    public void CanFire()
+    {
+        canFire = true;
     }
 }

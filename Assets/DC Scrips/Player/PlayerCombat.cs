@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerCombat : MonoBehaviour {
-
+    [SerializeField] PlayerReferences playerRefs; 
     playerAnim pAnims;
     public Animator anim;
     PlayerMov playerMovement;
@@ -34,13 +34,13 @@ public class PlayerCombat : MonoBehaviour {
 
     // Use this for initialization
     void Start () {
-
-        anim = GetComponent<Animator>();
-        controller = GetComponent<CharacterController>();
-        playerMovement = GetComponent<PlayerMov>();
-        playerStats = GetComponent<PlayerStats>();
+        playerRefs = GetComponent<PlayerReferences>();
+        anim = playerRefs.anim;
+        controller = playerRefs.controller;
+        playerMovement = playerRefs.movement;
+        playerStats = playerRefs.stats;
         playerStats.CurrentHealth = playerStats.MaxHealth;
-        pAnims = GetComponent<playerAnim>();
+        pAnims = playerRefs.pAnim;
 
 
     }

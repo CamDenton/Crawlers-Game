@@ -4,6 +4,7 @@ using UnityEngine;
 using Rewired;
 
 public class Rally : MonoBehaviour, Special {
+    [SerializeField] PlayerReferences playerRefs;
     private string specialButton = string.Empty;
     public float cost = 0;
     public float rallyPower = 0;
@@ -72,26 +73,24 @@ public class Rally : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-
+        playerRefs = GetComponent<PlayerReferences>();
+        stats = playerRefs.stats;
         cost = 60;
         cooldown = 10;
         rallyRadius = 30f;
         rallyDuration = 5;
-        playerController = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
+        playerController = playerRefs.controller;
+        anim = playerRefs.anim;
         statsArray = new string[] { "Attack", "Speed" };
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+        rePlayer = playerRefs.rePlayer;
     }
 	
 	// Update is called once per frame
 	void Update () {
         playerV = transform.position + playerController.center;
         playerV_2 = transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
+        
 
         Debug.Log("Current Attack is " + stats.CurrentAttack);
         rallyPower = stats.playerFinalDmg / 2;

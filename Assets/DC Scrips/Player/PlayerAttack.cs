@@ -5,6 +5,7 @@ using UnityEngine.AI;
 
 
 public class PlayerAttack : MonoBehaviour {
+    [SerializeField] PlayerReferences playerRefs;
     public float attackF;
     Animator anim;
     public bool hasHit = false;
@@ -17,8 +18,9 @@ public class PlayerAttack : MonoBehaviour {
    
 	// Use this for initialization
 	void Start () {
-        anim = gameObject.GetComponentInParent<Animator>();
-        stats = gameObject.GetComponentInParent<PlayerStats>();
+        playerRefs = GetComponentInParent<PlayerReferences>();
+        anim = playerRefs.anim;
+        stats = playerRefs.stats;
 	}
 	
 	// Update is called once per frame

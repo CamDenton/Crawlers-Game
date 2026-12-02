@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using Rewired;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ public class FadeAway : MonoBehaviour, Special {
 
 
     private string specialButton = string.Empty;
+    [SerializeField] PlayerReferences playerRefs;
     public float cost = 0;
     public float cooldown = 0;
     public bool cDActive = false;
@@ -15,7 +17,8 @@ public class FadeAway : MonoBehaviour, Special {
     public GameObject playerObject;
     public GameObject effect;
     FadeAway fade;
-    public bool isEnabled = false; 
+    public bool isEnabled = false;
+    Player rePlayer;
 
     public void Activate()
     {
@@ -56,27 +59,21 @@ public class FadeAway : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        anim = GetComponent<Animator>();
+        playerRefs = GetComponent<PlayerReferences>();
+        anim = playerRefs.anim;
         playerObject = gameObject;
         fade = GetComponent<FadeAway>();
+        stats = playerRefs.stats;
+        rePlayer = playerRefs.rePlayer;
 
-        if (gameObject.GetComponent<PlayerMov>())
-        {
-            specialButton = "SpecialP1";
-        }
-
-        else if (gameObject.GetComponent<PlayerMovP2>())
-        {
-            specialButton = "SpecialP2";
-        }
     }
 	
 	// Update is called once per frame
 	void Update () {
-        stats = gameObject.GetComponent<PlayerStats>();
+        
         playerV = transform.position;
 
-        if (Input.GetButtonDown(specialButton) && stats.CurrentStamina >= cost && cDActive == false && isEnabled)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled)
         {
             anim.SetBool("Special", true);
 

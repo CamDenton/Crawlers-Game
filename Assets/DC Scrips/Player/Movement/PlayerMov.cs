@@ -6,7 +6,7 @@ using Rewired;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMov : PlayerMovBase {
-
+    [SerializeField] PlayerReferences playerRefs;
     public float speed;
     public float currentSpeed;
     public float sprintCost = 2;
@@ -47,21 +47,18 @@ public class PlayerMov : PlayerMovBase {
     }
     // Use this for initialization
     void Start () {
-
-        pidArray = GameObject.Find("PlayerIdArray");
+        playerRefs = GetComponent<PlayerReferences>();
         cameraObj = GameObject.Find("PlayerOneCamera");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+        rePlayer = playerRefs.rePlayer;
 
-        controller = GetComponent<CharacterController>();
+        controller = playerRefs.controller;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        stats = GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
         speed = stats.playerClassType.Speed;
         currentSpeed = speed;
         stats.CurrentStamina = stats.MaxStamina;
-        pAnim = gameObject.GetComponent<Animator>();
+        pAnim = playerRefs.anim;
         objRotation = transform.rotation;
 
         GroundRadius = 0.5f;

@@ -5,7 +5,7 @@ using Rewired;
 
 public class ArcanaOveroad : MonoBehaviour, Special {
 
-    public string specialButton = string.Empty;
+    PlayerReferences playerRefs;
     public float cost = 70;
     public GameObject aObj;
     public float baseDamage = 10;
@@ -28,11 +28,7 @@ public class ArcanaOveroad : MonoBehaviour, Special {
     public float effectDuration;
     public float effectStrength;
     public float effectDamage;
-
-    public int playerID;
-    public GameObject pidArray;
     public Player rePlayer;
-    public PlayerIdArrays ids;
 
     public void Activate()
     {
@@ -96,26 +92,12 @@ public class ArcanaOveroad : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        playerControl = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
-        pAttack = GetComponentInChildren<PlayerAttack>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        playerControl = playerRefs.controller;
+        anim = playerRefs.anim;
+        pAttack = playerRefs.attack;
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
-
-        if (gameObject.GetComponent<PlayerMov>() && isEnabled)
-        {
-            specialButton = "SpecialP1";
-        }
-
-        else if (gameObject.GetComponent<PlayerMovP2>() && isEnabled)
-        {
-            specialButton = "SpecialP2";
-        }
-
-        Debug.Log(specialButton);
         Debug.Log("isEnabled? " + isEnabled); 
     }
 	

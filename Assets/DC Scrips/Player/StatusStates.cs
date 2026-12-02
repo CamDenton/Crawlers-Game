@@ -41,7 +41,8 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     Vector3 kbVelocity;
     CharacterController controller;
     PlayerMov playerMovement;
-    EnemyRefs references;
+    EnemyRefs enemyRefs;
+    PlayerReferences playerRefs;
     [SerializeField] private float friction = 5f;
 
     #region Stun
@@ -52,24 +53,21 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             Debug.Log("Stun Activated");
             if (gameObject.tag == "Player")
             {
-                gameObject.GetComponent<CharacterController>().enabled = false;
+                playerRefs.controller.enabled = false;
             }
 
             else if (gameObject.tag == "Enemy")
             {
                 Debug.Log("Enemy is Stunned");
-                gameObject.GetComponent<NavMeshAgent>().enabled = false;
-                isStunned = true; 
+                enemyRefs.agent.enabled = false;
+                
             }
 
             StartCoroutine(StunReturn(duration));
         }
-
-        else
-        {
-            return;
-        }
         
+        isStunned = true;
+
     }
 
     public IEnumerator StunReturn(float durationR)
@@ -79,12 +77,12 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         if (gameObject.tag == "Player")
         {
-            gameObject.GetComponent<CharacterController>().enabled = true;
+            playerRefs.controller.enabled = true;
         }
 
         else if (gameObject.tag == "Enemy")
         {
-            gameObject.GetComponent<NavMeshAgent>().enabled = true;
+            enemyRefs.agent.enabled = true;
             isStunned = false; 
         }
 
@@ -114,11 +112,6 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
                 Vector3 backDir = -trackForward.normalized;
                 kbVelocity = backDir * (strength - eStats.Weight);
             }
-        }
-
-        else
-        {
-            return;
         }
         
     }
@@ -154,11 +147,6 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             Debug.Log("Burn duration is " + duration);
             StartCoroutine(Burning(duration, power));
         }
-
-        else
-        {
-            return;
-        }
          
     }
 
@@ -170,10 +158,6 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             StartCoroutine(Burning(999, power));
         }
 
-        else
-        {
-            return;
-        }
         
     }
 
@@ -181,9 +165,14 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     {
        for(int i=0; i < burnCounter; i++)
         {
-            if (gameObject.tag == "Enemy")
+            if(gameObject.tag == "Player")
             {
-                gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth = gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth - powerR;
+                playerRefs.stats.CurrentHealth -= powerR;
+            }
+            
+            else if (gameObject.tag == "Enemy")
+            {
+                enemyRefs.stats.CurrentHealth -= powerR;
             }
 
             yield return new WaitForSeconds(1); 
@@ -212,7 +201,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
             if (gameObject.tag == "Enemy")
             {
-                references.agent.isStopped = true;
+                enemyRefs.agent.isStopped = true;
             }
 
             yield return new WaitForSeconds(1);
@@ -226,7 +215,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         if (gameObject.tag == "Enemy")
         {
-            references.agent.isStopped = false;
+            enemyRefs.agent.isStopped = false;
         }
         StopCoroutine(Unfreeze(durationR));
     }
@@ -259,11 +248,18 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     {
         for(int i=0; i < poisonCounter; i++)
         {
-            if (gameObject.tag == "Enemy")
+            if (gameObject.tag == "Player")
             {
-               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth = 
-               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth - 
-               gameObject.GetComponent<EnemyRefs>().stats.CurrentHealth * (powerR * 0.1f);
+                playerRefs.stats.CurrentHealth =
+                playerRefs.stats.CurrentHealth -
+                playerRefs.stats.CurrentHealth * (powerR * 0.1f);
+            }
+            
+            else if (gameObject.tag == "Enemy")
+            {
+               enemyRefs.stats.CurrentHealth =
+               enemyRefs.stats.CurrentHealth -
+               enemyRefs.stats.CurrentHealth * (powerR * 0.1f);
             }
 
             yield return new WaitForSeconds(1);
@@ -625,13 +621,14 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         if (gameObject.tag == "Enemy")
         {
             eStats = gameObject.GetComponent<EnemyStats>();
-            references = gameObject.GetComponent<EnemyRefs>();
+            enemyRefs = gameObject.GetComponent<EnemyRefs>();
         }
 
         if(gameObject.tag == "Player")
         {
-            pStats = gameObject.GetComponent<PlayerStats>();
-            playerMovement = gameObject.GetComponent<PlayerMov>();
+            playerRefs = GetComponent<PlayerReferences>();
+            pStats = playerRefs.stats;
+            playerMovement = playerRefs.movement;
         }
 
         controller = gameObject.GetComponent<CharacterController>();
@@ -654,7 +651,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         {
             controller.Move(kbVelocity * Time.deltaTime);
             kbVelocity = Vector3.Lerp(kbVelocity, Vector3.zero, friction * Time.deltaTime);
-            references.agent.isStopped = true;
+            enemyRefs.agent.isStopped = true;
         }
 
         else
@@ -662,7 +659,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             kbVelocity = Vector3.zero;
             if(gameObject.tag == "Enemy")
             {
-                references.agent.isStopped = false;
+                enemyRefs.agent.isStopped = false;
             }
             
             

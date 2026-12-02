@@ -1,10 +1,11 @@
-﻿using System.Collections;
+﻿using Rewired;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class RFW : MonoBehaviour, Special {
 
-    private string specialButton = string.Empty;
+    [SerializeField] PlayerReferences playerRefs;
     public float cost = 50;
     public float rallyPower = 0;
     public float cooldown = 15;
@@ -23,6 +24,7 @@ public class RFW : MonoBehaviour, Special {
     public LayerMask layer;
     public Animator anim;
     public bool isEnabled = false;
+    Player rePlayer;
 
     public void Activate()
     {
@@ -49,18 +51,12 @@ public class RFW : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        playerController = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        playerController = playerRefs.controller;
+        anim = playerRefs.anim;
 
-        if (gameObject.GetComponent<PlayerMov>() && isEnabled == true)
-        {
-            specialButton = "SpecialP1";
-        }
 
-        else if (gameObject.GetComponent<PlayerMovP2>() && isEnabled == true )
-        {
-            specialButton = "SpecialP2";
-        }
     }
 	
 	// Update is called once per frame
@@ -74,7 +70,7 @@ public class RFW : MonoBehaviour, Special {
         Debug.Log("Enabled script is " + isEnabled);
         rallyPower = stats.CurrentAttack / 2;
 
-        if (Input.GetButtonDown(specialButton) && stats.CurrentStamina >= cost && cDActive == false)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false)
         {
             Debug.Log("Conditions Met");
             anim.SetBool("Special 4", true);

@@ -1,10 +1,11 @@
-﻿using System.Collections;
+﻿using Rewired;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SeekerShot : MonoBehaviour, Special {
 
-    public string specialButton = string.Empty;
+    [SerializeField] PlayerReferences playerRefs;
     public float cost = 20;
     public GameObject arrowObj;
     public float baseDamage = 0;
@@ -19,6 +20,7 @@ public class SeekerShot : MonoBehaviour, Special {
     GameObject newProjectile;
     public Animator anim;
     PlayerAttack pAttack;
+    Player rePlayer;
 
     public void Activate()
     {
@@ -45,28 +47,21 @@ public class SeekerShot : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        playerControl = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
-        pAttack = GetComponentInChildren<PlayerAttack>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        playerControl = playerRefs.controller;
+        anim = playerRefs.anim;
+        pAttack = playerRefs.attack;
 
-        if (gameObject.GetComponent<PlayerMov>())
-        {
-            specialButton = "SpecialP1";
-        }
-
-        else if (gameObject.GetComponent<PlayerMovP2>())
-        {
-            specialButton = "SpecialP2";
-        }
     }
 	
 	// Update is called once per frame
 	void Update () {
         parentPosition = instaPoint.transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
         fullDamage = baseDamage + (stats.CurrentAttack / 2);
 
-        if (Input.GetButtonDown(specialButton) && stats.CurrentStamina >= cost && cDActive == false)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false)
         {
             anim.SetBool("Special 3", true);
             //Activate();

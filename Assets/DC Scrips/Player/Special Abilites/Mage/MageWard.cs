@@ -5,7 +5,6 @@ using Rewired;
 
 public class MageWard : MonoBehaviour, Special {
 
-    public string specialButton = string.Empty;
     public float cost = 5;
     public GameObject mWObj;
     public float baseDamage = 5;
@@ -26,16 +25,18 @@ public class MageWard : MonoBehaviour, Special {
 
     public bool holdingShield;
 
-    public int playerID;
-    public GameObject pidArray;
+    public PlayerReferences playerRefs;
     public Player rePlayer;
-    public PlayerIdArrays ids;
+
 
     public void Activate()
     {
-        newProjectile = Instantiate(mWObj, parentPosition, instaPoint.transform.rotation, gameObject.transform);
-        newProjectile.GetComponent<MWEffect>().effectStrength = fullDamage;
-        anim.SetBool("Special 2", false);
+        if (isEnabled)
+        {
+            newProjectile = Instantiate(mWObj, parentPosition, instaPoint.transform.rotation, gameObject.transform);
+            newProjectile.GetComponent<MWEffect>().effectStrength = fullDamage;
+            anim.SetBool("Special 2", false);
+        }
 
     }
 
@@ -73,11 +74,12 @@ public class MageWard : MonoBehaviour, Special {
 
     // Use this for initialization
     void Start () {
-        playerControl = gameObject.GetComponent<CharacterController>();
-        anim = gameObject.GetComponent<Animator>();
-        pAttack = GetComponentInChildren<PlayerAttack>();
-
-        Debug.Log(specialButton);
+        playerRefs = GetComponent<PlayerReferences>();
+        playerControl = playerRefs.controller;
+        anim = playerRefs.anim;
+        pAttack = playerRefs.attack;
+        rePlayer = playerRefs.rePlayer;
+        
         Debug.Log("isEnabled? " + isEnabled);
 
     }
@@ -86,13 +88,9 @@ public class MageWard : MonoBehaviour, Special {
 	void Update () {
 
         parentPosition = instaPoint.transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
         fullDamage = baseDamage + (stats.CurrentIntelligence / 2);
-
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
+        
 
         if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false)
         {

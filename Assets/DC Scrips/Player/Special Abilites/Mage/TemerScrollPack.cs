@@ -4,7 +4,6 @@ using UnityEngine;
 using Rewired;
 
 public class TemerScrollPack : MonoBehaviour, Special {
-    private string specialButton = string.Empty;
     string currentEffect;
     public float effectDuration;
     float effectStrength;
@@ -29,53 +28,59 @@ public class TemerScrollPack : MonoBehaviour, Special {
     public bool isEnabled = false;
     [SerializeField] int usedScroll;
     public int scrollNumber;
+    public TemScrollMenu tsMenu;
 
-    public int playerID;
-    public GameObject pidArray;
+    public PlayerReferences playerRefs;
     public Player rePlayer;
-    public PlayerIdArrays ids;
+
 
 
     public void Activate()
     {
-        Debug.Log("Activate has happened");
-        parentPosition = instaPoint.transform.position;
-
-        switch (scrollNumber, usedScroll==scrollNumber)
+        if (isEnabled)
         {
-            case (1, false):
-                temerObj = Instantiate(effects[0], parentPosition, instaPoint.transform.rotation);
-                break;
 
-            case (2, false):
-                temerObj = Instantiate(effects[1], parentPosition, instaPoint.transform.rotation);
-                break;
 
-            case (3, false):
-                temerObj = Instantiate(effects[2], parentPosition, instaPoint.transform.rotation);
-                break;
+            Debug.Log("Activate has happened");
+            parentPosition = instaPoint.transform.position;
 
-            case (4, false):
-                temerObj = Instantiate(effects[3], parentPosition, instaPoint.transform.rotation);
-                break;
+            switch (scrollNumber, usedScroll == scrollNumber)
+            {
+                case (1, false):
+                    temerObj = Instantiate(effects[0], parentPosition, instaPoint.transform.rotation);
+                    break;
 
-            case (5, false):
-                temerObj = Instantiate(effects[4], parentPosition, instaPoint.transform.rotation);
-                break;
+                case (2, false):
+                    temerObj = Instantiate(effects[1], parentPosition, instaPoint.transform.rotation);
+                    break;
 
-            case (6, false):
-                temerObj = Instantiate(effects[5], parentPosition, instaPoint.transform.rotation);
-                break;
-            default:
-                break;
+                case (3, false):
+                    temerObj = Instantiate(effects[2], parentPosition, instaPoint.transform.rotation);
+                    break;
 
+                case (4, false):
+                    temerObj = Instantiate(effects[3], parentPosition, instaPoint.transform.rotation);
+                    break;
+
+                case (5, false):
+                    temerObj = Instantiate(effects[4], parentPosition, instaPoint.transform.rotation);
+                    break;
+
+                case (6, false):
+                    temerObj = Instantiate(effects[5], parentPosition, instaPoint.transform.rotation);
+                    break;
+                default:
+                    break;
+
+            }
+            usedScroll = scrollNumber;
+            scrollCopy = Instantiate(scroll, parentPosition, instaPoint.transform.rotation);
+            cDActive = true;
+            anim.SetBool("Special 3", false);
+            StartCoroutine(Ongoing(cooldown));
+            Invoke("DestroyScroll", 3f);
         }
-        usedScroll = scrollNumber;
-        scrollCopy = Instantiate(scroll, parentPosition, instaPoint.transform.rotation);
-        cDActive = true;
-        anim.SetBool("Special 3", false);
-        StartCoroutine(Ongoing(cooldown));
-        Invoke("DestroyScroll", 3f);
+
 
     }
 
@@ -97,22 +102,24 @@ public class TemerScrollPack : MonoBehaviour, Special {
         Destroy(scrollCopy);
     }
 
+    private void Awake()
+    {
+        if (isEnabled)
+        {
+            tsMenu.tsActive = true;
+        }
+        
+    }
+
     void Start()
     {
-        playerController = gameObject.GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        anim = playerRefs.anim;
         scrollNumber = 1;
         usedScroll = 0;
         //effects = new GameObject[6];
-        if (gameObject.GetComponent<PlayerMov>())
-        {
-            specialButton = "SpecialP1";
-        }
 
-        else if (gameObject.GetComponent<PlayerMovP2>())
-        {
-            specialButton = "SpecialP2";
-        }
 
         //effects = new GameObject[6];
 
@@ -124,12 +131,8 @@ public class TemerScrollPack : MonoBehaviour, Special {
         playerV = transform.position + playerController.center;
         playerV_2 = transform.position;
         direction = transform.forward;
-        stats = gameObject.GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
 
-        pidArray = GameObject.Find("PlayerIdArray");
-        ids = pidArray.GetComponent<PlayerIdArrays>();
-        playerID = ids.playerIDs[0];
-        rePlayer = ReInput.players.GetPlayer(playerID);
 
         if (rePlayer.GetButtonDown("UIVertical") && scrollNumber > 1)
         {
@@ -144,8 +147,8 @@ public class TemerScrollPack : MonoBehaviour, Special {
 
         if (rePlayer.GetButtonDown("Special") && stats.CurrentMana >= cost && cDActive == false && isEnabled == true)
         {
-            //anim.SetBool("Special 3", true);
-            Activate();
+            anim.SetBool("Special 3", true);
+            //Activate();
 
         }
 

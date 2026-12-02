@@ -1,10 +1,11 @@
-﻿using System.Collections;
+﻿using Rewired;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BreadTrail : MonoBehaviour, Special {
 
-    public string specialButton = string.Empty;
+    [SerializeField] PlayerReferences playerRefs;
     public int cost = 50;
     public GameObject beaconObj; 
     GameObject newBeacon;
@@ -16,7 +17,8 @@ public class BreadTrail : MonoBehaviour, Special {
     public PlayerStats stats;
     public Animator anim;
     public GameObject instaPoint;
-    int beaconLimit; 
+    int beaconLimit;
+    Player rePlayer;
 
     public void Activate()
     {
@@ -47,26 +49,19 @@ public class BreadTrail : MonoBehaviour, Special {
     // Use this for initialization
     void Start () {
         beaconLimit = 3;
-        anim = GetComponent<Animator>();
+        playerRefs = GetComponent<PlayerReferences>();
+        rePlayer = playerRefs.rePlayer;
+        anim = playerRefs.anim;
 
-        if (gameObject.GetComponent<PlayerMov>())
-        {
-            specialButton = "SpecialP1";
-        }
-
-        else if (gameObject.GetComponent<PlayerMovP2>())
-        {
-            specialButton = "SpecialP2";
-        }
     }
 	
 	// Update is called once per frame
 	void Update () {
         parentPosition = instaPoint.transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
+        stats = playerRefs.stats;
         beaconCount = new List<GameObject>(GameObject.FindGameObjectsWithTag("beacon"));
 
-        if (Input.GetButtonDown(specialButton) && stats.CurrentStamina >= cost && cDActive == false && isEnabled && beaconCount.Count < beaconLimit)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled && beaconCount.Count < beaconLimit)
         {
             anim.SetBool("Special 4", true);
             //Activate();
