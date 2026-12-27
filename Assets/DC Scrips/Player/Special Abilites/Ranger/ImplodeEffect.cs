@@ -6,6 +6,7 @@ using UnityEngine.AI;
 public class ImplodeEffect : MonoBehaviour {
 
     public float atkPower;
+    public float knock;
     public float arwRadius;
     public float speed;
     public bool pull; 
@@ -29,6 +30,7 @@ public class ImplodeEffect : MonoBehaviour {
         speed = 20f;
         projectileBody = GetComponent<Rigidbody>();
         arwRadius = 50f;
+        knock = 20f;
         pullSpeed = pullSpeedMod * Time.deltaTime;
         arrowRend = gameObject.GetComponent<Renderer>();
     }
@@ -47,7 +49,7 @@ public class ImplodeEffect : MonoBehaviour {
                 if (enemy.gameObject.tag == "Enemy")
                 {
                     //enemy.gameObject.GetComponent<EnemyDamage>().Hit(atkPower);
-                    enemy.gameObject.GetComponentInParent<Rigidbody>().transform.position = Vector3.MoveTowards(enemy.gameObject.GetComponentInParent<Rigidbody>().transform.position, arwPosition, pullSpeed);
+                    enemy.gameObject.GetComponent<EnemyRefs>().agent.SetDestination(arwPosition); 
                 }
 
                 else
@@ -97,7 +99,8 @@ public class ImplodeEffect : MonoBehaviour {
         foreach (Collider enemy in targets)
         {
             enemy.gameObject.GetComponent<StatusStates>().Knockback(atkPower * 2);
-            enemy.gameObject.GetComponent<EnemyDamage>().Hit(atkPower);
+            enemy.gameObject.GetComponent<EnemyCombat>().Hit(atkPower, knock);
+            enemy.gameObject.GetComponent<EnemyRefs>().agent.ResetPath();
             explodeSound.Play();
         }
 

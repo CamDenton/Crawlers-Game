@@ -6,6 +6,7 @@ public class VSProjectile : MonoBehaviour {
 
     public string parentName = string.Empty;
     public float damage;
+    [SerializeField] float knock;
     public float currentDamage;
     public float vDura; 
     Rigidbody projectileBody;
@@ -17,6 +18,7 @@ public class VSProjectile : MonoBehaviour {
     // Use this for initialization
     void Start () {
         velocity = 75;
+        knock = 20f;
         projectileBody = GetComponent<Rigidbody>();
         currentDamage = damage;
         //projectileBody.AddRelativeForce(transform.TransformDirection(Vector3.forward) * velocity, ForceMode.Impulse);
@@ -34,7 +36,7 @@ public class VSProjectile : MonoBehaviour {
 
 
         {
-            coll.gameObject.GetComponent<EnemyDamage>().Hit(currentDamage);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage, knock);
             coll.gameObject.GetComponent<StatusStates>().Exposed(vDura);
             parentPlayer.GetComponent<VitalShot>().eName = coll.GetComponent<EnemyRefs>().stats.eName;
             parentPlayer.GetComponent<VitalShot>().eATT = coll.GetComponent<EnemyRefs>().stats.Attack.ToString();

@@ -28,6 +28,8 @@ public class ImplosiveArrow : MonoBehaviour, Special {
 
     public void Activate()
     {
+        if (isEnabled)
+        {
         activateSound.Play();
         RaycastHit hit;
         Physics.Raycast(parentPosition, instaPoint.transform.forward, out hit, 1000, layer);
@@ -37,7 +39,9 @@ public class ImplosiveArrow : MonoBehaviour, Special {
         stats.ChangeStamina(cost);
         anim.SetBool("Special 3", false);
         cDActive = true;
+        canFire = false;
         StartCoroutine(Ongoing(cDown));
+        }
     }
 
     public void Cancel()
@@ -79,6 +83,11 @@ public class ImplosiveArrow : MonoBehaviour, Special {
         else
         {
 
+        }
+
+        if (canFire)
+        {
+            Activate();
         }
     }
 

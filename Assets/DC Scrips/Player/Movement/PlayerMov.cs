@@ -11,6 +11,7 @@ public class PlayerMov : PlayerMovBase {
     public float currentSpeed;
     public float sprintCost = 2;
     public float rotationSpeed = 5.0f;
+    [SerializeField]float friction = 2f;
     CharacterController controller;
     [SerializeField] float translation = 0f;
     [SerializeField] float strafe = 0f;
@@ -52,8 +53,8 @@ public class PlayerMov : PlayerMovBase {
         rePlayer = playerRefs.rePlayer;
 
         controller = playerRefs.controller;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        //Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.visible = false;
         stats = playerRefs.stats;
         speed = stats.playerClassType.Speed;
         currentSpeed = speed;
@@ -99,7 +100,7 @@ public class PlayerMov : PlayerMovBase {
         direction = (camForward * moveVector.y) + (camRight * moveVector.x);
 
         objRotation.x = 0f;
-        controller.Move(direction * Time.deltaTime * currentSpeed);
+        controller.Move(direction * Time.deltaTime * Mathf.Max(currentSpeed-friction,0));
 
         if (lastDirection == Vector3.zero)
         {

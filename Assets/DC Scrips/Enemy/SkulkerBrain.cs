@@ -15,11 +15,14 @@ public class SkulkerBrain : MonoBehaviour
         var FollowPlayer = new FollowPlayer(references);
         var Idle = new Idle(references);
         var Attacks = new Attacks(references);
+        var Hit = new Hit(references);
         //TRANSITION
         At(Idle, FollowPlayer, () => references.movement.playerDetected);
         At(FollowPlayer, Idle, () => !references.movement.playerDetected);
         At(FollowPlayer, Attacks, () => references.movement.ClosetoPlayer());
         At(Attacks, FollowPlayer, () => !references.attack.canAttack);
+        Any(Hit, () => references.combat.isHit);
+        At(Hit, Idle, () => !references.combat.isHit);
         //START STATE
         stateMachine.SetState(Idle);
         //FUNCTIONS
@@ -31,7 +34,8 @@ public class SkulkerBrain : MonoBehaviour
     void Update()
     {
         state = stateMachine._currentState;
-        stateMachine.Tick(); 
+        stateMachine.Tick();
+        Debug.Log("State is " + state.ToString());
     }
 
     private void OnDrawGizmos()

@@ -22,14 +22,18 @@ public class BreadTrail : MonoBehaviour, Special {
 
     public void Activate()
     {
-        if(beaconCount.Count < beaconLimit)
+        if (isEnabled == true)
+        {
+
+            if (beaconCount.Count < beaconLimit)
         {
             newBeacon = Instantiate(beaconObj, parentPosition, instaPoint.transform.rotation);
             anim.SetBool("Special 4", false);
             cDActive = true;
             StartCoroutine(Ongoing(cDown));
         }
-        
+      
+        }
     }
 
     public void Cancel()

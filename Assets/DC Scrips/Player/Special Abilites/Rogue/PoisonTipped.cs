@@ -11,7 +11,8 @@ public class PoisonTipped : MonoBehaviour, Special {
     public float cost = 0;
     public float cooldown = 0;
     public bool cDActive = false;
-    public bool isEnabled = false; 
+    public bool isEnabled = false;
+    [SerializeField] GameObject poisonEffectObj;
     Vector3 playerV;
     Vector3 playerV_2;
     CharacterController playerController;
@@ -23,14 +24,14 @@ public class PoisonTipped : MonoBehaviour, Special {
 
     public void Activate()
     {
-        if (pTipAbility.enabled == true)
+        if (isEnabled == true)
         {
-            Instantiate(effect, playerV_2, Quaternion.identity);
+            poisonEffectObj = Instantiate(effect, playerV_2, Quaternion.identity);
             stats.ChangeStamina(cost);
 
-            gameObject.GetComponentInChildren<PlayerAttack>().ChangeEffect("Poison");
-            gameObject.GetComponentInChildren<PlayerAttack>().ChangeEffectDamage(poisonStr);
-            gameObject.GetComponentInChildren<PlayerAttack>().ChangeDuration(effectDuration);
+            playerRefs.attack.ChangeEffect("Poison");
+            playerRefs.attack.ChangeEffectDamage(poisonStr);
+            playerRefs.attack.ChangeDuration(effectDuration);
 
             anim.SetBool("Special 2", false);
             StartCoroutine(Ongoing(cooldown));
@@ -71,8 +72,8 @@ public class PoisonTipped : MonoBehaviour, Special {
 
         playerV = transform.position + playerController.center;
         playerV_2 = transform.position;
-        stats = gameObject.GetComponent<PlayerStats>();
-        poisonStr = stats.CurrentAttack / 4;
+        stats = playerRefs.stats;
+        poisonStr = stats.CurrentAttack / 10;
 
         if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled)
         {

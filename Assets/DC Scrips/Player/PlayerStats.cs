@@ -18,7 +18,8 @@ public class PlayerStats : MonoBehaviour {
     protected float playerCurrentIntelligence = 0;
     protected float playerBaseAttack = 0;
     public float playerCurrentAttack = 0;
-    public float playerFinalDmg; 
+    public float playerFinalDmg;
+    public float playerAttackNumberTotal;
     public float weapAtt;
     public float weapIntell;
     public float armorF;
@@ -58,6 +59,7 @@ public class PlayerStats : MonoBehaviour {
         playerCurrentAttack = playerBaseAttack + weapAtt;
         playerWeight = playerClassType.Weight;
         playerSpeed = playerClassType.Speed;
+        playerAttackNumberTotal = playerClassType.NumberOfAttacks;
 
     }
 

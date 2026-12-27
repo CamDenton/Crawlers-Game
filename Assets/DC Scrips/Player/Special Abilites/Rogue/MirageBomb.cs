@@ -32,17 +32,21 @@ public class MirageBomb : MonoBehaviour, Special {
 
     public void Activate()
     {
-        newProjectile = Instantiate(bombObj, parentPosition, instaPoint.transform.rotation);
-        newProjectile.GetComponentInChildren<MBProjectile>().damage = fullDamage;
-        newProjectile.GetComponentInChildren<MBProjectile>().currentEffect = currentEffect;
-        newProjectile.GetComponentInChildren<MBProjectile>().effectDuration = effectDuration;
-        newProjectile.GetComponentInChildren<MBProjectile>().effectStrength = effectStrength;
-        newProjectile.GetComponentInChildren<MBProjectile>().effectDamage = effectDamage;
-        stats.ChangeStamina(cost);
-        anim.SetBool("Special 3", false);
-        cDActive = true;
-        StartCoroutine(Ongoing(cDown));
+        if (isEnabled)
+        {
+            newProjectile = Instantiate(bombObj, parentPosition, instaPoint.transform.rotation);
+            newProjectile.GetComponentInChildren<MBProjectile>().damage = fullDamage;
+            newProjectile.GetComponentInChildren<MBProjectile>().currentEffect = currentEffect;
+            newProjectile.GetComponentInChildren<MBProjectile>().effectDuration = effectDuration;
+            newProjectile.GetComponentInChildren<MBProjectile>().effectStrength = effectStrength;
+            newProjectile.GetComponentInChildren<MBProjectile>().effectDamage = effectDamage;
+            stats.ChangeStamina(cost);
+            anim.SetBool("Special 3", false);
+            cDActive = true;
+            StartCoroutine(Ongoing(cDown));
+        }
     }
+
 
     public void Cancel()
     {

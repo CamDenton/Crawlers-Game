@@ -20,6 +20,7 @@ public class EnemyRefs : MonoBehaviour
     public AudioSource enemyDeathSound;
     public StatusStates status;
     public Slider healthBar;
+    public float attackNumber; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -37,6 +38,7 @@ public class EnemyRefs : MonoBehaviour
         enemyHitSound = gameObject.GetComponentInChildren<AudioSource>();
         enemyDeathSound = gameObject.GetComponentInChildren<AudioSource>();
         status = gameObject.GetComponent<StatusStates>();
+        
 
     }
     void Start()

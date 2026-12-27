@@ -28,7 +28,8 @@ public class CampfireEffect : MonoBehaviour {
 	void Start () {
 
         campingPlayers = new List<GameObject>();
-        campFirePart = campFireObject.GetComponent<ParticleSystem>(); 
+        //campFirePart = campFireObject.GetComponentInChildren<ParticleSystem>();
+        parentObj = this.gameObject;
         /*monsterList = new GameObject[4];
         spawnPoints = new GameObject[4];*/
 
@@ -52,8 +53,9 @@ public class CampfireEffect : MonoBehaviour {
             buffedStats.Add("Speed");
         }
 
-        StartCoroutine(SpawnTimer());
+        //StartCoroutine(SpawnTimer());
         healAmount = 2;
+        Invoke("ActiveBuff", 3);
         StartCoroutine(ActiveHealing());
 	}
 	
@@ -84,7 +86,7 @@ public class CampfireEffect : MonoBehaviour {
 
     
 
-    public IEnumerator SpawnTimer()
+    /*public IEnumerator SpawnTimer()
     {
         yield return new WaitForSeconds(campDuration / 2);
         monsterSlot = Random.Range(0, 3);
@@ -98,7 +100,7 @@ public class CampfireEffect : MonoBehaviour {
         Instantiate(chosenMonster, chosenSpawner.transform.position, gameObject.transform.rotation);
         FireColorChange();
         ActiveBuff();
-    }
+    }*/
 
     public IEnumerator ActiveHealing()
     {

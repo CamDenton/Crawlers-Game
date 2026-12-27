@@ -758,7 +758,7 @@ ModelImporter:
       curves: []
       events:
       - time: 0.59359187
-        functionName: AllowRangedFire
+        functionName: RangedAttackStandard
         data: 
         objectReferenceParameter: {fileID: 11500000, guid: adf000fdbb938ef44b7a365caa941c48,
           type: 3}

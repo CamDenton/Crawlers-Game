@@ -10,6 +10,7 @@ public class PlayerRangedAttack : MonoBehaviour {
     Animator anim;
     public bool canFire; 
     public bool hasFired = false;
+    public float currentAttackNumber;
     Vector3 parentPosition;
     [SerializeField]Vector3 hitLocation;
     public GameObject projectile;
@@ -23,6 +24,7 @@ public class PlayerRangedAttack : MonoBehaviour {
     public float effectStrength;
     public float effectDamage;
     public AudioSource swingSound;
+    [SerializeField] float knockForce;
 
 
     // Use this for initialization
@@ -66,7 +68,25 @@ public class PlayerRangedAttack : MonoBehaviour {
         newProjectile.GetComponent<StandardProjectile>().effectDuration = effectDuration;
         newProjectile.GetComponent<StandardProjectile>().effectStrength = effectStrength;
         newProjectile.GetComponent<StandardProjectile>().effectDamage = effectDamage;
+        newProjectile.GetComponent<StandardProjectile>().knock = knockForce;
         canFire = false;
+
+
+    }
+
+    public void RangedAttackComboHandler(bool lastHit)
+    {
+        if(!lastHit)
+        {
+            knockForce = 1f;
+        }
+
+        else if (lastHit)
+        {
+            knockForce = 15f;
+        }
+
+        canFire = true;
 
     }
 

@@ -19,6 +19,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
     public bool isStunned;
     public bool isBurning;
     public bool isFrozen;
+    public bool isCloaked;
     public bool isBuffed;
     public bool isDebuffed;
     public bool isPoisoned;
@@ -184,6 +185,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
     #endregion
 
+    #region Freeze
     public void Freeze(float duration)
     {
         isFrozen = false;
@@ -219,6 +221,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         }
         StopCoroutine(Unfreeze(durationR));
     }
+    #endregion
 
     #region Poison
 
@@ -279,7 +282,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
         {
             playerBuffStat = power;
             Debug.Log("Old attack is " + playerBuffStat);
-            pStats.BuffModifier(power);
+            //pStats.BuffModifier(power);
 
             foreach (string stat in stats)
             {
@@ -317,7 +320,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             eStats.eAttack += power;
         }
 
-        StartCoroutine(PowerReturn(duration, stats));
+        StartCoroutine(PowerReturn(duration, power, stats));
     }
 
     public void PowerUpContinuous(float power, string[] stats)
@@ -364,10 +367,10 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             eStats.eAttack += power;
         }
 
-        StartCoroutine(PowerReturn(999, stats));
+        StartCoroutine(PowerReturn(999, power, stats));
     }
 
-    public IEnumerator PowerReturn(float durationR, string[] stats)
+    public IEnumerator PowerReturn(float durationR, float dePower, string[] stats)
     {
         yield return new WaitForSeconds(durationR);
 
@@ -382,23 +385,23 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
                 switch (stat)
                 {
                     case "Attack":
-                        pStats.RemoveAtkBuffMod(playerBuffStat);
+                        pStats.RemoveAtkBuffMod(dePower);
                         break;
 
                     case "Intelligence":
-                        pStats.RemoveInttBuffMod(playerBuffStat);
+                        pStats.RemoveInttBuffMod(dePower);
                         break;
 
                     case "Armor":
-                        pStats.RemoveArmorBuffMod(playerBuffStat);
+                        pStats.RemoveArmorBuffMod(dePower);
                         break;
 
                     case "Speed":
-                        pStats.RemoveSpeedBuffMod(playerBuffStat);
+                        pStats.RemoveSpeedBuffMod(dePower);
                         break;
 
                     default:
-                        pStats.RemoveAtkBuffMod(playerBuffStat);
+                        pStats.RemoveAtkBuffMod(dePower);
                         break;
                 }
             }
@@ -411,7 +414,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         Debug.Log("I am the attack from Power Return " + pStats.CurrentAttack);
         isBuffed = false; 
-        StopCoroutine(PowerReturn(durationR, stats));
+        StopCoroutine(PowerReturn(durationR, dePower, stats));
     }
 
     #endregion
@@ -459,7 +462,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             eStats.eAttack -= power;
         }
 
-        StartCoroutine(Rebuff(duration, stats));
+        StartCoroutine(Rebuff(duration, power, stats));
     }
 
     public void DeBuffContinuous(float power, string[] stats)
@@ -505,10 +508,10 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             eStats.eAttack -= power;
         }
 
-        StartCoroutine(Rebuff(999, stats));
+        StartCoroutine(Rebuff(999, power, stats));
     }
 
-    public IEnumerator Rebuff(float durationR, string[] stats)
+    public IEnumerator Rebuff(float durationR, float repower, string[] stats)
     {
         yield return new WaitForSeconds(durationR);
 
@@ -523,23 +526,23 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
                 switch (stat)
                 {
                     case "Attack":
-                        pStats.RemoveAtkDebuffMod(playerBuffStat);
+                        pStats.RemoveAtkDebuffMod(repower);
                         break;
 
                     case "Intelligence":
-                        pStats.RemoveInttDebuffMod(playerBuffStat);
+                        pStats.RemoveInttDebuffMod(repower);
                         break;
 
                     case "Armor":
-                        pStats.RemoveArmorDebuffMod(playerBuffStat);
+                        pStats.RemoveArmorDebuffMod(repower);
                         break;
 
                     case "Speed":
-                        pStats.RemoveSpeedDebuffMod(playerBuffStat);
+                        pStats.RemoveSpeedDebuffMod(repower);
                         break;
 
                     default:
-                        pStats.RemoveAtkDebuffMod(playerBuffStat);
+                        pStats.RemoveAtkDebuffMod(repower);
                         break;
                 }
             }
@@ -552,7 +555,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         Debug.Log("I am the attack from Power Return " + pStats.CurrentAttack);
         isBuffed = false;
-        StopCoroutine(PowerReturn(durationR, stats));
+        StopCoroutine(Rebuff(durationR, repower, stats));
     }
 
     #region Vulnerable
@@ -607,12 +610,15 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
     public void Cloak(float duration)
     {
-        throw new System.NotImplementedException();
+        isCloaked = true;
+        StartCoroutine(Visible(duration));
     }
 
     public IEnumerator Visible(float durationV)
     {
-        throw new System.NotImplementedException();
+        yield return new WaitForSeconds(durationV);
+        isCloaked = false;
+        StopCoroutine(Recovery(durationV));
     }
 
 

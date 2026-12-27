@@ -16,6 +16,7 @@ public class StandardProjectile : MonoBehaviour {
     public float effectDuration;
     public float effectStrength;
     public float effectDamage;
+    public float knock;
 
     private void Awake()
     {
@@ -51,7 +52,7 @@ public class StandardProjectile : MonoBehaviour {
 
 
         {
-            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage, knock);
             Debug.Log("I have hit  " + coll);
 
             switch (currentEffect)

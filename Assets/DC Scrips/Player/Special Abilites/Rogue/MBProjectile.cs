@@ -13,11 +13,16 @@ public class MBProjectile : MonoBehaviour {
     public float effectDuration;
     public float effectStrength;
     public float effectDamage;
+    [SerializeField] float knock;
+    [SerializeField] float forwardForce;
+    [SerializeField] float upForce;
     Rigidbody projectileBody;
     public float speed;
     public float speedV;
     float explosionTime;
-    Vector3 movement;
+    [SerializeField] Vector3 movement;
+    [SerializeField] Vector3 fwdMovement;
+    [SerializeField] Vector3 upMovement;
     public Transform bombT;
     public GameObject explosion;
     GameObject explClone;
@@ -32,9 +37,16 @@ public class MBProjectile : MonoBehaviour {
 
         speed = 15f;
         speedV = 10f;
+        knock = 40f;
+        forwardForce = 15f;
+        upForce = 10f;
+        fwdMovement = transform.forward * forwardForce;
+        upMovement = Vector3.up * upForce;
         projectileBody = GetComponent<Rigidbody>();
+        movement = fwdMovement + upMovement;
+        projectileBody.linearVelocity = movement;
         currentDamage = damage;
-        bombRadius = 15;
+        bombRadius = 8f;
         explosionTime = 3;
         bombRend = gameObject.GetComponent<Renderer>();
         bombColl = gameObject.GetComponent<SphereCollider>();
@@ -43,11 +55,7 @@ public class MBProjectile : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-        //movement = new Vector3(0, 1 * speedV, 1 * speed) * Time.deltaTime;
-        movement = new Vector3(0, Mathf.Clamp(1 * speedV, 0, 50), 1 * speed) * Time.deltaTime;
-        //projectileBody.velocity = transform.TransformDirection(movement);
-        //projectileBody.transform.position += movement;
-        projectileBody.position += transform.TransformDirection(movement);
+        
         bombV = projectileBody.position;
         bombT = gameObject.transform;
 
@@ -70,7 +78,7 @@ public class MBProjectile : MonoBehaviour {
         {
             if (enemy.gameObject.tag == "Enemy")
             {
-                enemy.GetComponent<EnemyDamage>().Hit(currentDamage);
+                enemy.GetComponent<EnemyCombat>().Hit(currentDamage, knock);
 
                 switch (currentEffect)
                 {

@@ -6,6 +6,7 @@ public class PSProjectile : MonoBehaviour {
 
     public string parentName = string.Empty;
     public float damage;
+    [SerializeField] float knock;
     public float currentDamage;
     public string currentEffect;
     public float effectDuration;
@@ -19,7 +20,8 @@ public class PSProjectile : MonoBehaviour {
     // Use this for initialization
     void Start () {
 
-        velocity = 75; 
+        velocity = 75;
+        knock = 30f;
         projectileBody = GetComponent<Rigidbody>();
         currentDamage = damage;
         //projectileBody.AddRelativeForce(transform.TransformDirection(Vector3.forward) * velocity, ForceMode.Impulse);
@@ -37,7 +39,7 @@ public class PSProjectile : MonoBehaviour {
 
 
         {
-            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage, knock);
             Debug.Log("I have hit  " + coll);
 
             switch (currentEffect)

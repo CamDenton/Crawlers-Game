@@ -6,11 +6,11 @@ using UnityEngine;
 public class FadeAway : MonoBehaviour, Special {
 
 
-    private string specialButton = string.Empty;
     [SerializeField] PlayerReferences playerRefs;
     public float cost = 0;
     public float cooldown = 0;
     public bool cDActive = false;
+    public float effectDuration;
     public PlayerStats stats;
     Vector3 playerV;
     public Animator anim;
@@ -22,13 +22,13 @@ public class FadeAway : MonoBehaviour, Special {
 
     public void Activate()
     {
-        if (fade.enabled == true)
+        if (isEnabled)
         {
 
        
         Instantiate(effect, playerV, Quaternion.identity);
         stats.ChangeStamina(cost);
-        playerObject.tag = "Untagged";
+        playerRefs.status.Cloak(effectDuration);
         cDActive = true;
         anim.SetBool("Special", false);
         StartCoroutine(Ongoing(cooldown));
@@ -39,13 +39,13 @@ public class FadeAway : MonoBehaviour, Special {
 
     public void Cancel()
     {
-        playerObject.tag = "Player";
+        playerRefs.status.isCloaked = false;
         cDActive = false;
     }
 
     public IEnumerator Ongoing(float cooldown)
     {
-        if (Input.GetButtonDown(specialButton))
+        if (rePlayer.GetButtonDown("Special"))
         {
             Cancel();
         }
@@ -65,6 +65,7 @@ public class FadeAway : MonoBehaviour, Special {
         fade = GetComponent<FadeAway>();
         stats = playerRefs.stats;
         rePlayer = playerRefs.rePlayer;
+        cooldown = effectDuration + 4;
 
     }
 	
@@ -82,6 +83,11 @@ public class FadeAway : MonoBehaviour, Special {
         else
         {
 
+        }
+
+        if(playerRefs.attack.hasHit)
+        {
+            Cancel();
         }
     }
 }

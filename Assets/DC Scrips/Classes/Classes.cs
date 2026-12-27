@@ -17,6 +17,7 @@ public class Classes : ScriptableObject {
     public float intelligence = 0;
     public float weight = 0;
     public float speed = 0;
+    public float numberOfAttacks;
 
 
     public string PlayerName
@@ -95,6 +96,12 @@ public class Classes : ScriptableObject {
     {
         get { return speed; }
         set { speed = value; }
+    }
+
+    public float NumberOfAttacks
+    {
+        get { return numberOfAttacks; }
+        set { numberOfAttacks = value; }
     }
 
 

@@ -8,7 +8,7 @@ public class RFW : MonoBehaviour, Special {
     [SerializeField] PlayerReferences playerRefs;
     public float cost = 50;
     public float rallyPower = 0;
-    public float cooldown = 15;
+    public float cooldown = 90;
     public float radius = 0;
     public bool cDActive = false;
     public float campDuration = 0;
@@ -28,12 +28,18 @@ public class RFW : MonoBehaviour, Special {
 
     public void Activate()
     {
+        if(isEnabled)
+        {
+
         Debug.Log("Action Start");
         newProjectile = Instantiate(campObject, instaPoint, frontOfPlayer.transform.rotation);
+            newProjectile.GetComponent<CampfireEffect>().campDuration = campDuration;
+            newProjectile.GetComponent<CampfireEffect>().buffAmount = rallyPower;
         anim.SetBool("Special 4", false);
         stats.ChangeStamina(cost);
         cDActive = true;
         StartCoroutine(Ongoing(cooldown));
+        }
     }
 
     public void Cancel()
@@ -70,7 +76,7 @@ public class RFW : MonoBehaviour, Special {
         Debug.Log("Enabled script is " + isEnabled);
         rallyPower = stats.CurrentAttack / 2;
 
-        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false)
+        if (rePlayer.GetButtonDown("Special") && stats.CurrentStamina >= cost && cDActive == false && isEnabled)
         {
             Debug.Log("Conditions Met");
             anim.SetBool("Special 4", true);

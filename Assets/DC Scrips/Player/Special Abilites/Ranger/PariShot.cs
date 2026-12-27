@@ -35,6 +35,10 @@ public class PariShot : MonoBehaviour, Special {
 
     public void Activate()
     {
+        if (isEnabled)
+        {
+
+        
         specialSlot = Random.Range(1, 5); 
 
         switch (specialSlot)
@@ -82,6 +86,7 @@ public class PariShot : MonoBehaviour, Special {
         canFire = false;
         cDActive = true;
         StartCoroutine(Ongoing(cDown));
+        }
     }
 
     public void Cancel()

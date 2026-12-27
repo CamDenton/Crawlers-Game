@@ -46,7 +46,7 @@ public class EnemyMovement : MonoBehaviour {
 
     void OnTriggerEnter (Collider coll)
     {
-        if (coll.gameObject.CompareTag("Player"))
+        if (coll.gameObject.CompareTag("Player") && !coll.gameObject.GetComponent<PlayerReferences>().status.isCloaked)
         {
             playerDetected = true;
             player = coll.gameObject;
@@ -56,11 +56,16 @@ public class EnemyMovement : MonoBehaviour {
 
     private void OnTriggerStay(Collider coll)
     {
-        if (coll.gameObject.CompareTag("Player"))
+        if (coll.gameObject.CompareTag("Player") && !coll.gameObject.GetComponent<PlayerReferences>().status.isCloaked)
         {
             playerDetected = true;
             player = coll.gameObject;
             
+        }
+
+        else if (coll.gameObject.CompareTag("Player") && coll.gameObject.GetComponent<PlayerReferences>().status.isCloaked)
+        {
+            playerDetected = false;
         }
     }
 

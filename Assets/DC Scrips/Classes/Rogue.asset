@@ -23,5 +23,6 @@ MonoBehaviour:
   maxMana: 50
   attack: 30
   intelligence: 0
-  weight: 5
-  speed: 8
+  weight: 2
+  speed: 10
+  numberOfAttacks: 4

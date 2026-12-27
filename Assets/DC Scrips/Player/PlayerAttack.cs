@@ -9,11 +9,13 @@ public class PlayerAttack : MonoBehaviour {
     public float attackF;
     Animator anim;
     public bool hasHit = false;
+    public float currentAttackNumber;
     public PlayerStats stats;
     public string currentEffect = null; 
     public float effectDuration;
     public float effectStrength;
-    public float effectDamage; 
+    public float effectDamage;
+    public float knockForce;
     public AudioSource swingSound;
    
 	// Use this for initialization
@@ -32,6 +34,7 @@ public class PlayerAttack : MonoBehaviour {
     }
 
 
+
     public void Hit()
     {
 
@@ -40,6 +43,8 @@ public class PlayerAttack : MonoBehaviour {
         Debug.Log("hasHit = " + hasHit);
 
     }
+
+
 
    public void AEnd()
     {
@@ -69,17 +74,16 @@ public class PlayerAttack : MonoBehaviour {
 
     void OnTriggerEnter(Collider coll)
     {
-        Debug.Log(coll + " " + coll.tag);
 
         if (coll.gameObject.tag == "Enemy" && hasHit == true)
 
         {
 
             //coll.gameObject.SendMessage("Hit", AttackInt, SendMessageOptions.DontRequireReceiver);
-            coll.gameObject.GetComponent<EnemyCombat>().Hit(attackF);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(attackF, knockForce);
 
             Debug.Log(coll + " " + coll.gameObject.name);
-            Debug.Log(currentEffect);
+            Debug.Log(currentEffect + " " + knockForce);
             switch (currentEffect)
             {
                 case "Stun":

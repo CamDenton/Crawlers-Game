@@ -51,6 +51,9 @@ public class VitalShot : MonoBehaviour, Special {
 
     public void Activate()
     {
+        if (isEnabled)
+        {
+
         newProjectile = Instantiate(arrowObj, parentPosition, instaPoint.transform.rotation);
         newProjectile.GetComponentInChildren<VSProjectile>().damage = fullDamage;
         newProjectile.GetComponent<VSProjectile>().parentPlayer = gameObject;
@@ -58,7 +61,9 @@ public class VitalShot : MonoBehaviour, Special {
         stats.ChangeStamina(cost);
         anim.SetBool("Special 2", false);
         cDActive = true;
+        canFire = false;
         StartCoroutine(Ongoing(cDown));
+        }
     }
 
     public void Cancel()
@@ -105,6 +110,11 @@ public class VitalShot : MonoBehaviour, Special {
         else
         {
 
+        }
+
+        if(canFire)
+        {
+            Activate();
         }
     }
 

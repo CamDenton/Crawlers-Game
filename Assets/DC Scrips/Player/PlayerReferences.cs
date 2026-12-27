@@ -20,6 +20,7 @@ public class PlayerReferences : MonoBehaviour
     public GameObject pidArray;
     public Player rePlayer;
     public PlayerIdArrays ids;
+    public float attackNumber;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
@@ -32,6 +33,7 @@ public class PlayerReferences : MonoBehaviour
         status = GetComponent<StatusStates>();
         attack = GetComponentInChildren<PlayerAttack>();
         rangedAttack = GetComponent<PlayerRangedAttack>();
+        attackNumber = stats.playerAttackNumberTotal;
         pidArray = GameObject.Find("PlayerIdArray");
         ids = pidArray.GetComponent<PlayerIdArrays>();
         Debug.Log("Player IDs is " + ids.playerIDs);

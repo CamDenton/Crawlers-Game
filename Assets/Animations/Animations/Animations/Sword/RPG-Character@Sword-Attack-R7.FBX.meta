@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 65ab56ec63abae340b7646d2ed24c864
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24300
   internalIDToNameTable:
   - first:
       1: 100000
@@ -738,6 +738,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 0
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -786,6 +787,14 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
+      - time: 0.0054444494
+        functionName: SetKnockLastHit
+        data: 
+        objectReferenceParameter: {fileID: 11500000, guid: adf000fdbb938ef44b7a365caa941c48,
+          type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.4560606
         functionName: AttackHit
         data: 

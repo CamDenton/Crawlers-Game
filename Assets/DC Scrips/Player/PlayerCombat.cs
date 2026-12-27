@@ -49,8 +49,11 @@ public class PlayerCombat : MonoBehaviour {
 	void Update () {
         healthBar.value = playerStats.CurrentHealth;
         staminaBar.value = playerStats.CurrentStamina;
-        manaBar.value = playerStats.CurrentMana; 
-        
+        if(playerRefs.stats.usesInt)
+        {
+            manaBar.value = playerStats.CurrentMana;
+        }
+
         if(isDead == true)
         {
             Death();

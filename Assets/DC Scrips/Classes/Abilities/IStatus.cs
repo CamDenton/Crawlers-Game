@@ -51,14 +51,14 @@ public interface IPowerable
 {
     void PowerUp(float duration, float power, string[] stats);
     void PowerUpContinuous(float power, string[] stats);
-    IEnumerator PowerReturn(float durationR, string[] stats);
+    IEnumerator PowerReturn(float durationR, float dePower, string[] stats);
 }
 
 public interface IDebuffable
 {
     void Debuff(float duration, float power, string[] stats);
     void DeBuffContinuous(float power, string[] stats);
-    IEnumerator Rebuff(float durationR, string[] stats);
+    IEnumerator Rebuff(float durationR, float repower, string[] stats);
 }
 
 public interface IHealable

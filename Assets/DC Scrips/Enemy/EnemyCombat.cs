@@ -13,6 +13,7 @@ public class EnemyCombat : MonoBehaviour {
     public Text armTex;
     public Text wtTex;
     float incomingDamage;
+    public bool isHit = false;
     public bool isDead = false;
     [SerializeField] private Vector3 knockBackVelocity = Vector3.forward * 5;
     [SerializeField] private float friction = 5f;
@@ -64,13 +65,15 @@ public class EnemyCombat : MonoBehaviour {
         {
             reference.agent.isStopped = false;
             knockBackVelocity = Vector3.zero;
+            isHit = false;
             //playerMovement.currentSpeed = playerMovement.speed;
         }
     }
 
 
-    public void Hit(float damage)
+    public void Hit(float damage, float knock)
     {
+        isHit = true;
         if (reference.status.isVulnerable)
         {
             incomingDamage = ((damage - reference.stats.Armor) * 2);
@@ -83,6 +86,7 @@ public class EnemyCombat : MonoBehaviour {
             reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
         }
 
+        knockForce = knock;
         trackForward = transform.forward;
         trackForward.y = 0f;
         backDir = -trackForward.normalized;

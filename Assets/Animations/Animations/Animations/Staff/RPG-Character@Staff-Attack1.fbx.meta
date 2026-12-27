@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: fcd5d479f75a6b44595e56fa981bdda4
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24300
   internalIDToNameTable:
   - first:
       1: 100000
@@ -750,6 +750,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 0
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -800,7 +801,7 @@ ModelImporter:
       curves: []
       events:
       - time: 0.38166356
-        functionName: AllowRangedFire
+        functionName: RangedAttackStandard
         data: 
         objectReferenceParameter: {fileID: 11500000, guid: adf000fdbb938ef44b7a365caa941c48,
           type: 3}

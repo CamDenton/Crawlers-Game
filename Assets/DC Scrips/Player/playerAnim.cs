@@ -137,28 +137,76 @@ public class playerAnim : PlayerAnimBase {
             && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 2") 
             && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 3"))
         {
-            anim.SetBool("Main Attack", true);
+            if(attack != null)
+            {
+                attack.currentAttackNumber = 1;
+            }
+
+            else if (rangedAttack != null)
+            {
+                rangedAttack.currentAttackNumber = 1;
+            }
+            
+            //anim.SetBool("Main Attack", true);
+            anim.SetTrigger("Main Attack");
             
         }
 
         else if (rePlayer.GetButtonDown("Attack") && anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 1"))
         {
-            anim.SetBool("Main Attack 2", true);
+            if (attack != null)
+            {
+                attack.currentAttackNumber = 2;
+            }
+
+            else if (rangedAttack != null)
+            {
+                rangedAttack.currentAttackNumber = 2;
+            }
+            //anim.SetBool("Main Attack 2", true);
+            anim.SetTrigger("Main Attack 2");
 
         }
 
         else if (rePlayer.GetButtonDown("Attack") && anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 2"))
         {
-            anim.SetBool("Main Attack 3", true);
+            if (attack != null)
+            {
+                attack.currentAttackNumber = 3;
+            }
+
+            else if (rangedAttack != null)
+            {
+                rangedAttack.currentAttackNumber = 3;
+            }
+            //anim.SetBool("Main Attack 3", true);
+            anim.SetTrigger("Main Attack 3");
 
         }
 
-        else if (!rePlayer.GetButtonDown("Attack"))
+        else if (rePlayer.GetButtonDown("Attack") && anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 3"))
+        {
+            if (attack != null)
+            {
+                attack.currentAttackNumber = 4;
+            }
+
+            else if (rangedAttack != null)
+            {
+                rangedAttack.currentAttackNumber = 4;
+            }
+            //anim.SetBool("Main Attack 4", true);
+            anim.SetTrigger("Main Attack 4");
+
+        }
+
+        /*else if (!rePlayer.GetButtonDown("Attack"))
         {
             anim.SetBool("Main Attack", false);
             anim.SetBool("Main Attack 2", false);
             anim.SetBool("Main Attack 3", false);
-        }
+            anim.SetBool("Main Attack 4", false);
+        }*/
         #endregion
 
         if (rePlayer.GetButton("Block") && !anim.GetCurrentAnimatorStateInfo(1).IsName("Block"))
@@ -196,9 +244,36 @@ public class playerAnim : PlayerAnimBase {
         attack.Hit();
     }
 
+
     public override void AttackEnd()
     {
         attack.AEnd();
+    }
+
+    public void RangedAttackStandard()
+    {
+        rangedAttack.RangedAttackComboHandler(false);
+    }
+
+    public void RangedAttackFinal()
+    {
+        rangedAttack.RangedAttackComboHandler(true);
+    }
+
+    public void SetKnockStandard()
+    {
+        if (attack.knockForce != 1f)
+        {
+            attack.knockForce = 1f;
+        }
+    }
+
+    public void SetKnockLastHit()
+    {
+        if (attack.knockForce != 30f)
+        {
+            attack.knockForce = 30f;
+        }
     }
 
     public override void DodgeStart()
@@ -218,10 +293,7 @@ public class playerAnim : PlayerAnimBase {
         playerCombat.StartDodge();
     }
 
-    public void AllowRangedFire()
-    {
-        rangedAttack.canFire = true;
-    }
+
 
 
 

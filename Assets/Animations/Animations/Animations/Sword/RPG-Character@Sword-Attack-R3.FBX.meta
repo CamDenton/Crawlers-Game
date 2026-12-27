@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 475796453e56ae447b098689c94bcfb5
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24300
   internalIDToNameTable:
   - first:
       1: 100000
@@ -708,6 +708,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 0
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -766,6 +767,14 @@ ModelImporter:
         messageOptions: 0
       - time: 0.8399961
         functionName: AttackEnd
+        data: 
+        objectReferenceParameter: {fileID: 11500000, guid: adf000fdbb938ef44b7a365caa941c48,
+          type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0
+        functionName: SetKnockStandard
         data: 
         objectReferenceParameter: {fileID: 11500000, guid: adf000fdbb938ef44b7a365caa941c48,
           type: 3}

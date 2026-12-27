@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class AOProjectile : MonoBehaviour {
 
-    public string parentName = string.Empty;
     public float damage;
+    [SerializeField] float knock; 
     public float currentDamage;
     public float timedDmg; 
     public string currentEffect;
@@ -22,6 +22,7 @@ public class AOProjectile : MonoBehaviour {
     {
 
         velocity = 25;
+        knock = 20f;
         projectileBody = GetComponent<Rigidbody>();
         currentDamage = damage + timedDmg;
         StartCoroutine(IncrementPower());
@@ -57,7 +58,7 @@ public class AOProjectile : MonoBehaviour {
             }
             
 
-            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(currentDamage, knock);
             Debug.Log("I have hit  " + coll);
 
             switch (currentEffect)
