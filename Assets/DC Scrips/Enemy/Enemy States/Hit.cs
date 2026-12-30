@@ -34,7 +34,10 @@ public class Hit : IState
 
     public void Tick()
     {
-        
+        if (references.stats.CurrentHealth <= 0)
+        {
+            references.combat.isDead = true;
+        }
     }
 
    

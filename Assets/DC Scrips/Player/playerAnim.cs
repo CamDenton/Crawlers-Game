@@ -135,7 +135,8 @@ public class playerAnim : PlayerAnimBase {
         if (rePlayer.GetButtonDown("Attack") 
             && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 1") 
             && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 2") 
-            && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 3"))
+            && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 3")
+            && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack 4"))
         {
             if(attack != null)
             {

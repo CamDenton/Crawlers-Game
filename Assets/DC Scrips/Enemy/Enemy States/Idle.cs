@@ -27,16 +27,12 @@ public class Idle : IState
             references.agent.isStopped = true;
         }
 
-        else
-        {
-            return;
-        }
         
     }
 
     public void OnExit()
     {
-        return;
+
     }
 
     public void Tick()
@@ -54,6 +50,6 @@ public class Idle : IState
 
     public Color GizmoColor()
     {
-        return Color.gray;
+        return Color.beige;
     }
 }

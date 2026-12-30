@@ -1,8 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.AI;
+using UnityEngine.UI;
+using static GameFlow.GetPositionInPath;
 
 public class EnemyCombat : MonoBehaviour {
 
@@ -49,7 +50,8 @@ public class EnemyCombat : MonoBehaviour {
         if (reference.stats.CurrentHealth <= 0 && isDead == false)
         {
             SendMessageUpwards("RemoveSpawn", SendMessageOptions.DontRequireReceiver);
-            EnemDeath();
+            isDead = true;
+            //EnemDeath();
 
         }
 
@@ -73,27 +75,43 @@ public class EnemyCombat : MonoBehaviour {
 
     public void Hit(float damage, float knock)
     {
-        isHit = true;
-        if (reference.status.isVulnerable)
+        if (!isDead)
         {
-            incomingDamage = ((damage - reference.stats.Armor) * 2);
-            reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
+            //isHit = true;
+            if (reference.status.isVulnerable)
+            {
+                incomingDamage = ((damage - reference.stats.Armor) * 2);
+                reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
+            }
+
+            else if (!reference.status.isVulnerable)
+            {
+                incomingDamage = damage - reference.stats.Armor;
+                reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
+            }
+
+            if(reference.stats.CurrentHealth > 0)
+            {
+                isHit = true;
+            }
+
+            else if(reference.stats.CurrentHealth <= 0)
+            {
+                isDead = true;
+            }
+
+            knockForce = knock;
+            trackForward = transform.forward;
+            trackForward.y = 0f;
+            backDir = -trackForward.normalized;
+            knockBackVelocity = backDir * knockForce;
+            reference.enemyHitSound.Play();
+            //agent.Move(agent.transform.forward * -3); 
+            Debug.Log("Enemy hit with damage " + incomingDamage);
         }
 
-        else if (!reference.status.isVulnerable)
-        {
-            incomingDamage = damage - reference.stats.Armor;
-            reference.stats.CurrentHealth = reference.stats.CurrentHealth - incomingDamage;
-        }
-
-        knockForce = knock;
-        trackForward = transform.forward;
-        trackForward.y = 0f;
-        backDir = -trackForward.normalized;
-        knockBackVelocity = backDir * knockForce;
-        reference.enemyHitSound.Play();
-        //agent.Move(agent.transform.forward * -3); 
-        Debug.Log("Enemy hit with damage " + incomingDamage);
+        else { }
+        
 
     }
 
@@ -105,7 +123,7 @@ public class EnemyCombat : MonoBehaviour {
 
     public void EnemDeath()
     {
-        isDead = true;
+        
         reference.enemyDeathSound.Play();
         reference.movement.Rest();
         Destroy(transform.gameObject, 1);

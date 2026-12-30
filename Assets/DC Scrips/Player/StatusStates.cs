@@ -60,7 +60,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
             else if (gameObject.tag == "Enemy")
             {
                 Debug.Log("Enemy is Stunned");
-                enemyRefs.agent.enabled = false;
+                enemyRefs.movement.canMove = false;
                 
             }
 
@@ -83,7 +83,7 @@ public class StatusStates : MonoBehaviour, IStunnable, IKnockable, IExplosive, I
 
         else if (gameObject.tag == "Enemy")
         {
-            enemyRefs.agent.enabled = true;
+            enemyRefs.movement.canMove = true;
             isStunned = false; 
         }
 

@@ -22,7 +22,7 @@ public class ProjColl : MonoBehaviour {
     {
         if (coll.gameObject.tag == "Enemy")
         {
-            coll.gameObject.GetComponent<EnemyDamage>().Hit(attNum);
+            coll.gameObject.GetComponent<EnemyCombat>().Hit(attNum, 30f);
             Destroy(homingParent);
         }
 

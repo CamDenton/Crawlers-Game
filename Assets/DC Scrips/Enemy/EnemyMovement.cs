@@ -13,8 +13,9 @@ public class EnemyMovement : MonoBehaviour {
     [SerializeField] private float distanceSqr;
     CharacterController controller;
     public AudioSource spriteNotice;
-    [SerializeField] private EnemyDamage damageScr;
     [SerializeField] private EnemyRefs reference;
+    [SerializeField] private float closePlayerRange;
+    public bool canMove;
 
 
     // Use this for initialization
@@ -24,6 +25,7 @@ public class EnemyMovement : MonoBehaviour {
     }
     void Start () {
         spriteNotice = GetComponent<AudioSource>();
+        canMove = true;
 
     }
 	
@@ -80,16 +82,18 @@ public class EnemyMovement : MonoBehaviour {
 
     public void Approach ()
     {
-        reference.agent.isStopped = false; 
-        playerPos = player.transform.position;
-        playerX = player.transform.position.x;
-        playerZ = player.transform.position.z;
-        //transform.position = Vector3.MoveTowards(transform.position, playerPos, speed * Time.deltaTime);
-        transform.LookAt(playerPos,Vector3.up);
-        reference.agent.destination = playerPos;
-        distanceToPlayer = transform.position - playerPos;
-        distanceSqr = distanceToPlayer.sqrMagnitude;
-
+        if (canMove)
+        {
+            reference.agent.isStopped = false;
+            playerPos = player.transform.position;
+            playerX = player.transform.position.x;
+            playerZ = player.transform.position.z;
+            //transform.position = Vector3.MoveTowards(transform.position, playerPos, speed * Time.deltaTime);
+            transform.LookAt(playerPos, Vector3.up);
+            reference.agent.destination = playerPos;
+            distanceToPlayer = transform.position - playerPos;
+            distanceSqr = distanceToPlayer.sqrMagnitude;
+        }
     }
 
     public void Rest ()
@@ -99,18 +103,21 @@ public class EnemyMovement : MonoBehaviour {
 
     public void UpdateSpeed()
     {
-        reference.agent.speed = reference.stats.Speed;
-        playerPos = player.transform.position;
-        playerX = player.transform.position.x;
-        playerZ = player.transform.position.z;
-        transform.LookAt(playerPos, Vector3.up);
-        reference.agent.destination = playerPos;
-        distanceToPlayer = transform.position - playerPos;
-        distanceSqr = distanceToPlayer.sqrMagnitude;
+        if (canMove)
+        {
+            reference.agent.speed = reference.stats.Speed;
+            playerPos = player.transform.position;
+            playerX = player.transform.position.x;
+            playerZ = player.transform.position.z;
+            transform.LookAt(playerPos, Vector3.up);
+            reference.agent.destination = playerPos;
+            distanceToPlayer = transform.position - playerPos;
+            distanceSqr = distanceToPlayer.sqrMagnitude;
+        }
     }
 
     public bool ClosetoPlayer()
     {
-        return distanceSqr <= 2.5f && playerDetected;
+        return distanceSqr <= closePlayerRange && playerDetected;
     }
 }

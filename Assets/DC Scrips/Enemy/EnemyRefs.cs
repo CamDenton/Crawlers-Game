@@ -9,7 +9,6 @@ public class EnemyRefs : MonoBehaviour
     public EnemyAnim eAnimScript;
     public EnemyStats stats;
     public EnemyMovement movement;
-    public EnemyDamage damage;
     public EnemyCombat combat;
     public NavMeshAgent agent;
     public Animator anim;
@@ -28,7 +27,6 @@ public class EnemyRefs : MonoBehaviour
         eAnimScript = gameObject.GetComponent<EnemyAnim>();
         stats = gameObject.GetComponent<EnemyStats>();
         movement = gameObject.GetComponentInChildren<EnemyMovement>();
-        damage = gameObject.GetComponent<EnemyDamage>();
         combat = gameObject.GetComponent<EnemyCombat>();
         agent = gameObject.GetComponent<NavMeshAgent>();
         anim = gameObject.GetComponent<Animator>();

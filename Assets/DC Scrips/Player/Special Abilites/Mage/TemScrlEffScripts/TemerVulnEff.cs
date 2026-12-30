@@ -36,7 +36,7 @@ public class TemerVulnEff : MonoBehaviour
         foreach (RaycastHit enemy in hits)
         {
             enemy.collider.gameObject.GetComponent<StatusStates>().Exposed(duration);
-            enemy.collider.gameObject.GetComponent<EnemyDamage>().Hit(damage);
+            enemy.collider.gameObject.GetComponent<EnemyCombat>().Hit(damage, 0);
 
         }
     }

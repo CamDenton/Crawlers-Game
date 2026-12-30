@@ -94,6 +94,64 @@ MonoBehaviour:
   - {fileID: -8484596495437171534}
   links: []
   asset: {fileID: -2096917155751331081}
+--- !u!114 &-8872799847037995439
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc1d246dd77b46a4aee970ab911ea63, type: 3}
+  m_Name: MeshNode_e12783b5-fec0-468b-8b5e-e9cee7fcecbd
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.GameObjectNode
+  id: e12783b5-fec0-468b-8b5e-e9cee7fcecbd
+  caption: Game Object Node
+  bounds:
+    serializedVersion: 2
+    x: 1578.8867
+    y: 396.54108
+    width: 120
+    height: 120
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 1
+  zIndex: 1055
+  inputPins:
+  - {fileID: -4756607948261165037}
+  outputPins:
+  - {fileID: 3680843061108705076}
+  graph: {fileID: 11400000}
+  offset:
+    e00: 2
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 2
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 2
+    e23: -1
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 0.35
+  IsStatic: 0
+  affectsNavigation: 1
+  selectionRuleEnabled: 0
+  selectionRuleClassName: 
+  transformRuleEnabled: 0
+  transformRuleClassName: 
+  useSpatialConstraint: 0
+  spatialConstraint: {fileID: -7799562592376713884}
+  Template: {fileID: 1122695308138486, guid: e91f58a31f2945641b0ae538428c728e, type: 3}
 --- !u!114 &-8667578237133266082
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -216,6 +274,24 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &-7799562592376713884
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8e932ba1f67d245ac1a041984c7f5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.SpatialConstraints.SpatialConstraintAsset
+  rotateToFit: 1
+  applyFitRotation: 0
+  applyMarkerRotation: 1
+  checkRelativeToMarkerRotation: 1
+  hostThemeNode: {fileID: -8872799847037995439}
+  graph: {fileID: -6226499324723120843}
 --- !u!114 &-7628909718599824014
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -234,6 +310,45 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11427094}
   graph: {fileID: 3557901853385617819}
+--- !u!114 &-7523110609762638590
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_118
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 118
+  input: {fileID: 5811449810634905653}
+  output: {fileID: 11470646}
+  graph: {fileID: 11400000}
+--- !u!114 &-7443935861788142360
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: _OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: -3804990566651152756}
+  position: {x: 60, y: 120}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
 --- !u!114 &-7413219406665286136
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -254,7 +369,7 @@ MonoBehaviour:
   - {fileID: 4765082488405616587}
   links: []
   asset: {fileID: -6540914829872117632}
---- !u!114 &-7280204933483264964
+--- !u!114 &-6828324755896145096
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -263,15 +378,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec8e932ba1f67d245ac1a041984c7f5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rotateToFit: 1
-  applyFitRotation: 0
-  applyMarkerRotation: 1
-  checkRelativeToMarkerRotation: 1
-  hostThemeNode: {fileID: 11439468}
-  graph: {fileID: 1123782160891202683}
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: _InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: 5560394248447595783}
+  position: {x: 60, y: 0}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
 --- !u!114 &-6599813747597893657
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -328,40 +448,6 @@ MonoBehaviour:
   - {fileID: -5728077400651833083}
   links: []
   asset: {fileID: 1640695467694269042}
---- !u!114 &-6370755329773034864
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 584263142da7e3f4ebae84cbbc5b4b65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  id: 2541c645-bb70-41d1-a556-7d5ccdc8839f
-  caption: 
-  bounds:
-    serializedVersion: 2
-    x: 90
-    y: 90
-    width: 20
-    height: 20
-  canBeDeleted: 0
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 0
-  inputPins: []
-  outputPins: []
-  graph: {fileID: 7966403656749168266}
-  ruleDomain: 0
-  isSnapped: 1
-  constraints: []
-  constraintEvaluationMode: 0
-  exclusionRuleSearchRadius: 0.1
-  exclusionRuleMarkersToRemove: []
 --- !u!114 &-6261704325749634341
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -382,6 +468,26 @@ MonoBehaviour:
   - {fileID: 155304066695410998}
   links: []
   asset: {fileID: 3206676351205023223}
+--- !u!114 &-6226499324723120843
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 473b3d45cb4f50043ba3a6be2df48e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.SpatialConstraints.SpatialConstraintGraph
+  indexCounter:
+    index: 0
+  topZIndex:
+    index: 0
+  nodes:
+  - {fileID: -4549372461406376254}
+  links: []
+  asset: {fileID: -7799562592376713884}
 --- !u!114 &-5939358887038622945
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -452,6 +558,22 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11404678}
   graph: {fileID: 3806100195294041920}
+--- !u!114 &-5902415396164707008
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_117
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 117
+  input: {fileID: 4314298898473382596}
+  output: {fileID: -1082382705325176283}
+  graph: {fileID: 11400000}
 --- !u!114 &-5834547874127250303
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -472,6 +594,29 @@ MonoBehaviour:
   - {fileID: 2555031844054639411}
   links: []
   asset: {fileID: -1879487848934487901}
+--- !u!114 &-5798866898555195091
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: _OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: 5560394248447595783}
+  position: {x: 60, y: 120}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
 --- !u!114 &-5785342636984074356
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -540,6 +685,55 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &-5638356208680556296
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d17186de4454d4c4c86339f0276cb761, type: 3}
+  m_Name: MarkerEmitterNode_65b1d5f2-99d1-4f70-944a-1ae65bb6f131
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerEmitterNode
+  id: 65b1d5f2-99d1-4f70-944a-1ae65bb6f131
+  caption: MarkerEmitter
+  bounds:
+    serializedVersion: 2
+    x: 405.24823
+    y: 246.97029
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1042
+  inputPins:
+  - {fileID: 6108358912543052251}
+  outputPins: []
+  graph: {fileID: 11400000}
+  offset:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 1
+  marker: {fileID: 3352066003332370288}
 --- !u!114 &-5349433245574678270
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -558,6 +752,29 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11435922}
   graph: {fileID: -628966577137604755}
+--- !u!114 &-4756607948261165037
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: _InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: -8872799847037995439}
+  position: {x: 60, y: 0}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
 --- !u!114 &-4656275574264400173
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -610,6 +827,40 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &-4549372461406376254
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584263142da7e3f4ebae84cbbc5b4b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.SpatialConstraints.SCReferenceNode
+  id: 416262f5-6e05-44e6-845d-bce31bd3f931
+  caption: 
+  bounds:
+    serializedVersion: 2
+    x: 90
+    y: 90
+    width: 20
+    height: 20
+  canBeDeleted: 0
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 0
+  inputPins: []
+  outputPins: []
+  graph: {fileID: -6226499324723120843}
+  ruleDomain: 0
+  isSnapped: 1
+  constraints: []
+  constraintEvaluationMode: 0
+  exclusionRuleSearchRadius: 0.1
+  exclusionRuleMarkersToRemove: []
 --- !u!114 &-4485069219776543418
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -646,6 +897,55 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11445150}
   graph: {fileID: 411073507795343368}
+--- !u!114 &-3917015726302296648
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d17186de4454d4c4c86339f0276cb761, type: 3}
+  m_Name: MarkerEmitterNode_3d386076-cf7b-432c-8dae-475825147652
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerEmitterNode
+  id: 3d386076-cf7b-432c-8dae-475825147652
+  caption: MarkerEmitter
+  bounds:
+    serializedVersion: 2
+    x: -394.57574
+    y: 255.6374
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1032
+  inputPins:
+  - {fileID: 5811449810634905653}
+  outputPins: []
+  graph: {fileID: 11400000}
+  offset:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 1
+  marker: {fileID: -738432589417031086}
 --- !u!114 &-3914058524796493017
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -680,6 +980,64 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &-3804990566651152756
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc1d246dd77b46a4aee970ab911ea63, type: 3}
+  m_Name: MeshNode_39275ed9-dfab-4575-84ef-7fcc1e96f8bb
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.GameObjectNode
+  id: 39275ed9-dfab-4575-84ef-7fcc1e96f8bb
+  caption: Game Object Node
+  bounds:
+    serializedVersion: 2
+    x: -520.85254
+    y: 427.9809
+    width: 120
+    height: 120
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1040
+  inputPins:
+  - {fileID: 4314298898473382596}
+  outputPins:
+  - {fileID: -7443935861788142360}
+  graph: {fileID: 11400000}
+  offset:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 5
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 1
+  IsStatic: 0
+  affectsNavigation: 1
+  selectionRuleEnabled: 0
+  selectionRuleClassName: 
+  transformRuleEnabled: 0
+  transformRuleClassName: 
+  useSpatialConstraint: 0
+  spatialConstraint: {fileID: -987254368731697535}
+  Template: {fileID: 106404, guid: f5bef9e1bbbbe9f4a89a3c958ad516c7, type: 3}
 --- !u!114 &-3634906050885392776
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -840,6 +1198,22 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11420738}
   graph: {fileID: -5834547874127250303}
+--- !u!114 &-1764037399284323675
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_113
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 113
+  input: {fileID: -6828324755896145096}
+  output: {fileID: 5363777591108149221}
+  graph: {fileID: 11400000}
 --- !u!114 &-1758367161603240507
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -880,6 +1254,99 @@ MonoBehaviour:
   - {fileID: 9038173903436966824}
   links: []
   asset: {fileID: -5939358887038622945}
+--- !u!114 &-1453365272143741782
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerEmitterNode_6cab4ffc-98f1-4eb2-9791-d33f9bd06f9b_InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: 8988666075200941560}
+  position: {x: 60, y: -2}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
+--- !u!114 &-1082382705325176283
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerNode_c73e2fe9-a3a8-4daf-afe2-20b8cedc2885_OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: -738432589417031086}
+  position: {x: 60, y: 48}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
+--- !u!114 &-987254368731697535
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8e932ba1f67d245ac1a041984c7f5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.SpatialConstraints.SpatialConstraintAsset
+  rotateToFit: 1
+  applyFitRotation: 0
+  applyMarkerRotation: 1
+  checkRelativeToMarkerRotation: 1
+  hostThemeNode: {fileID: -3804990566651152756}
+  graph: {fileID: 6783487545699507099}
+--- !u!114 &-738432589417031086
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f86a247f92be461b8448085107abfca, type: 3}
+  m_Name: MarkerNode_c73e2fe9-a3a8-4daf-afe2-20b8cedc2885
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerNode
+  id: c73e2fe9-a3a8-4daf-afe2-20b8cedc2885
+  caption: Ceiling
+  bounds:
+    serializedVersion: 2
+    x: -522.4115
+    y: 327.3502
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1028
+  inputPins: []
+  outputPins:
+  - {fileID: -1082382705325176283}
+  graph: {fileID: 11400000}
 --- !u!114 &-631136689999959853
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -918,6 +1385,40 @@ MonoBehaviour:
   - {fileID: -2121592446693807528}
   links: []
   asset: {fileID: -5349433245574678270}
+--- !u!114 &-477279371806355528
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584263142da7e3f4ebae84cbbc5b4b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.SpatialConstraints.SCReferenceNode
+  id: f42304e8-c99f-4abe-ba66-463bf31d9183
+  caption: 
+  bounds:
+    serializedVersion: 2
+    x: 90
+    y: 90
+    width: 20
+    height: 20
+  canBeDeleted: 0
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 0
+  inputPins: []
+  outputPins: []
+  graph: {fileID: 6783487545699507099}
+  ruleDomain: 0
+  isSnapped: 1
+  constraints: []
+  constraintEvaluationMode: 0
+  exclusionRuleSearchRadius: 0.1
+  exclusionRuleMarkersToRemove: []
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -931,9 +1432,9 @@ MonoBehaviour:
   m_Name: CandyDungeonTheme
   m_EditorClassIdentifier: 
   indexCounter:
-    index: 112
+    index: 119
   topZIndex:
-    index: 727
+    index: 1055
   nodes:
   - {fileID: 11423626}
   - {fileID: 11435484}
@@ -944,7 +1445,6 @@ MonoBehaviour:
   - {fileID: 11411210}
   - {fileID: 11488278}
   - {fileID: 11489844}
-  - {fileID: 11478578}
   - {fileID: 11491992}
   - {fileID: 11490566}
   - {fileID: 11404678}
@@ -972,15 +1472,23 @@ MonoBehaviour:
   - {fileID: 11420738}
   - {fileID: 11435922}
   - {fileID: 11489462}
-  - {fileID: 11439468}
-  - {fileID: 11497494}
-  - {fileID: 11485522}
-  - {fileID: 11454812}
   - {fileID: 11450258}
   - {fileID: 11416736}
   - {fileID: 11415074}
   - {fileID: 11475056}
   - {fileID: 11483712}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 2805870159473012901}
+  - {fileID: 5560394248447595783}
+  - {fileID: 8988666075200941560}
+  - {fileID: 3352066003332370288}
+  - {fileID: 5916791055599211492}
+  - {fileID: -8872799847037995439}
+  - {fileID: -738432589417031086}
+  - {fileID: -3804990566651152756}
+  - {fileID: -3917015726302296648}
+  - {fileID: -5638356208680556296}
   links:
   - {fileID: 11495574}
   - {fileID: 11430302}
@@ -999,10 +1507,6 @@ MonoBehaviour:
   - {fileID: 11480700}
   - {fileID: 11420320}
   - {fileID: 11430224}
-  - {fileID: 11485448}
-  - {fileID: 11443746}
-  - {fileID: 11438934}
-  - {fileID: 11430362}
   - {fileID: 11495662}
   - {fileID: 11457382}
   - {fileID: 11474714}
@@ -1013,6 +1517,13 @@ MonoBehaviour:
   - {fileID: 11434036}
   - {fileID: 11489840}
   - {fileID: 11415162}
+  - {fileID: -1764037399284323675}
+  - {fileID: 7156011535555391105}
+  - {fileID: 290837596676352851}
+  - {fileID: 8083389187001200}
+  - {fileID: -5902415396164707008}
+  - {fileID: -7523110609762638590}
+  - {fileID: 8091820952087652181}
 --- !u!114 &11400504
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1037,7 +1548,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 702
+  zIndex: 1050
   inputPins:
   - {fileID: 11423604}
   outputPins:
@@ -1051,11 +1562,11 @@ MonoBehaviour:
     e10: 0
     e11: 1
     e12: 0
-    e13: 2.5
+    e13: 4.5
     e20: 0.00000008742278
     e21: 0
     e22: -1
-    e23: -0.22
+    e23: -0.5
     e30: 0
     e31: 0
     e32: 0
@@ -1164,7 +1675,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 699
+  zIndex: 1053
   inputPins:
   - {fileID: 11419336}
   outputPins:
@@ -1197,7 +1708,7 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: 5369936730635299708}
-  Template: {fileID: 195432, guid: 077e585196f15914fa6e50566e92f321, type: 3}
+  Template: {fileID: 1318412359453478, guid: 3e7957c71d8695d43b0208152479d7cd, type: 3}
 --- !u!114 &11402964
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1277,31 +1788,31 @@ MonoBehaviour:
   bounds:
     serializedVersion: 2
     x: 110.5
-    y: 81.5
+    y: 83.141525
     width: 120
     height: 120
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 683
+  zIndex: 1005
   inputPins:
   - {fileID: 11475098}
   outputPins:
   - {fileID: 11449984}
   graph: {fileID: 11400000}
   offset:
-    e00: 1
+    e00: 0.8
     e01: 0
     e02: 0
-    e03: 0
+    e03: 1.7
     e10: 0
-    e11: 1
+    e11: 0.8
     e12: 0
     e13: 0
     e20: 0
     e21: 0
-    e22: 1
+    e22: 0.8
     e23: 0
     e30: 0
     e31: 0
@@ -1317,7 +1828,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -5917960784476610096}
-  Template: {fileID: 198756, guid: 340c9cec7d5a9fa44a3eabc7df30bf57, type: 3}
+  Template: {fileID: 3403802565155520620, guid: 1d5112b329c7a2244a7b10d009da5ccc,
+    type: 3}
 --- !u!114 &11405220
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1365,24 +1877,24 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 700
+  zIndex: 1052
   inputPins:
   - {fileID: 11436042}
   outputPins:
   - {fileID: 11405220}
   graph: {fileID: 11400000}
   offset:
-    e00: 0.00000008940697
+    e00: -1
     e01: 0
-    e02: -1.4999999
-    e03: 0.5
+    e02: -0.00000008742278
+    e03: -4
     e10: 0
-    e11: 1.5
+    e11: 1
     e12: 0
     e13: 0
-    e20: 1.4999999
+    e20: 0.00000008742278
     e21: 0
-    e22: 0.00000008940697
+    e22: -1
     e23: -0.5
     e30: 0
     e31: 0
@@ -1398,7 +1910,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: 2139866879189879639}
-  Template: {fileID: 132048, guid: e56ebb4a3996049479a45d35c3854e8c, type: 3}
+  Template: {fileID: 2329463058645618348, guid: 3e2dcf63243ebd545b2c4e452d35122c,
+    type: 3}
 --- !u!114 &11407418
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1423,7 +1936,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 671
+  zIndex: 778
   inputPins:
   - {fileID: 11400598}
   outputPins:
@@ -1481,25 +1994,25 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 502
+  zIndex: 904
   inputPins:
   - {fileID: 11447408}
   outputPins:
   - {fileID: 11434132}
   graph: {fileID: 11400000}
   offset:
-    e00: -1
+    e00: -2
     e01: 0
-    e02: -0.00000008742278
-    e03: 0
+    e02: -0.00000017484555
+    e03: -2
     e10: 0
-    e11: 1
+    e11: 2
     e12: 0
-    e13: 0
-    e20: 0.00000008742278
+    e13: 3
+    e20: 0.00000017484555
     e21: 0
-    e22: -1
-    e23: 0
+    e22: -2
+    e23: -0.35
     e30: 0
     e31: 0
     e32: 0
@@ -1514,7 +2027,7 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -5939358887038622945}
-  Template: {fileID: 175986, guid: d380734e22430c34985437d6822de472, type: 3}
+  Template: {fileID: 1045437152731430, guid: 6304131675f683241b1ab96d2de55c81, type: 3}
 --- !u!114 &11407820
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1705,7 +2218,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 721
+  zIndex: 955
   inputPins:
   - {fileID: 11487390}
   outputPins:
@@ -1870,7 +2383,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 716
+  zIndex: 733
   inputPins:
   - {fileID: 11474284}
   outputPins:
@@ -1967,24 +2480,24 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 687
+  zIndex: 938
   inputPins:
   - {fileID: 11459816}
   outputPins:
   - {fileID: 11476466}
   graph: {fileID: 11400000}
   offset:
-    e00: 1
+    e00: 0.8
     e01: 0
     e02: 0
     e03: 0
     e10: 0
-    e11: 1
+    e11: 0.8
     e12: 0
     e13: 0
     e20: 0
     e21: 0
-    e22: 1
+    e22: 0.8
     e23: 0
     e30: 0
     e31: 0
@@ -2116,7 +2629,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 672
+  zIndex: 926
   inputPins:
   - {fileID: 11473724}
   outputPins:
@@ -2150,29 +2663,6 @@ MonoBehaviour:
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -1879487848934487901}
   Template: {fileID: 137298, guid: 9830f561f80768b4f92139c1c15bc835, type: 3}
---- !u!114 &11422394
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: _OutputPin
-  m_EditorClassIdentifier: 
-  pinType: 1
-  node: {fileID: 11485522}
-  position: {x: 60, y: 120}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: -15
-    width: 80
-    height: 15
-  tangent: {x: 0, y: 1}
-  tangentStrength: 50
 --- !u!114 &11423604
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2213,41 +2703,18 @@ MonoBehaviour:
   bounds:
     serializedVersion: 2
     x: -233
-    y: 51
+    y: 49.532772
     width: 120
     height: 50
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 326
+  zIndex: 947
   inputPins: []
   outputPins:
   - {fileID: 11483578}
   graph: {fileID: 11400000}
---- !u!114 &11423862
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: MarkerNode_10_OutputPin
-  m_EditorClassIdentifier: 
-  pinType: 1
-  node: {fileID: 11478578}
-  position: {x: 60, y: 48}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: -15
-    width: 80
-    height: 15
-  tangent: {x: 0, y: 1}
-  tangentStrength: 50
 --- !u!114 &11424236
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2288,7 +2755,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 706
+  zIndex: 1051
   inputPins:
   - {fileID: 11483738}
   outputPins:
@@ -2415,7 +2882,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 698
+  zIndex: 1054
   inputPins:
   - {fileID: 11483330}
   outputPins:
@@ -2448,7 +2915,7 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -7628909718599824014}
-  Template: {fileID: 108724, guid: 48e043463d920714684df4f66731eaa4, type: 3}
+  Template: {fileID: 1705265433787510, guid: 44513ffec4241444a80c30b409f674aa, type: 3}
 --- !u!114 &11427256
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2520,22 +2987,6 @@ MonoBehaviour:
   input: {fileID: 11401114}
   output: {fileID: 11436368}
   graph: {fileID: 11400000}
---- !u!114 &11430362
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
-  m_Name: Link_85
-  m_EditorClassIdentifier: 
-  id: 85
-  input: {fileID: 11435124}
-  output: {fileID: 11422394}
-  graph: {fileID: 11400000}
 --- !u!114 &11430634
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2558,29 +3009,6 @@ MonoBehaviour:
     width: 80
     height: 15
   tangent: {x: 0, y: 1}
-  tangentStrength: 50
---- !u!114 &11431472
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: _InputPin
-  m_EditorClassIdentifier: 
-  pinType: 0
-  node: {fileID: 11485522}
-  position: {x: 60, y: 0}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: 0
-    width: 80
-    height: 15
-  tangent: {x: 0, y: -1}
   tangentStrength: 50
 --- !u!114 &11431724
 MonoBehaviour:
@@ -2660,29 +3088,6 @@ MonoBehaviour:
     height: 15
   tangent: {x: 0, y: 1}
   tangentStrength: 50
---- !u!114 &11435124
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: MarkerEmitterNode_84_InputPin
-  m_EditorClassIdentifier: 
-  pinType: 0
-  node: {fileID: 11454812}
-  position: {x: 60, y: -2}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: 0
-    width: 80
-    height: 15
-  tangent: {x: 0, y: -1}
-  tangentStrength: 50
 --- !u!114 &11435484
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2736,7 +3141,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 723
+  zIndex: 776
   inputPins:
   - {fileID: 11419986}
   outputPins:
@@ -2901,15 +3306,15 @@ MonoBehaviour:
   caption: MarkerEmitter
   bounds:
     serializedVersion: 2
-    x: 109.5
-    y: 234.5
+    x: -30.87455
+    y: 236.9102
     width: 120
     height: 50
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 667
+  zIndex: 1021
   inputPins:
   - {fileID: 11402964}
   outputPins: []
@@ -2934,80 +3339,6 @@ MonoBehaviour:
   consumeOnAttach: 1
   attachmentProbability: 1
   marker: {fileID: 11415562}
---- !u!114 &11438934
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
-  m_Name: Link_83
-  m_EditorClassIdentifier: 
-  id: 83
-  input: {fileID: 11431472}
-  output: {fileID: 11459430}
-  graph: {fileID: 11400000}
---- !u!114 &11439468
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfc1d246dd77b46a4aee970ab911ea63, type: 3}
-  m_Name: MeshNode_78
-  m_EditorClassIdentifier: 
-  id: 787c6b15-1059-469b-a349-3b0621e1b81c
-  caption: Game Object Node
-  bounds:
-    serializedVersion: 2
-    x: 757.5
-    y: 88.5
-    width: 120
-    height: 120
-  canBeDeleted: 1
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 613
-  inputPins:
-  - {fileID: 11463814}
-  outputPins:
-  - {fileID: 11445682}
-  graph: {fileID: 11400000}
-  offset:
-    e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  consumeOnAttach: 1
-  attachmentProbability: 1
-  IsStatic: 1
-  affectsNavigation: 1
-  selectionRuleEnabled: 0
-  selectionRuleClassName: 
-  transformRuleEnabled: 0
-  transformRuleClassName: 
-  useSpatialConstraint: 0
-  spatialConstraint: {fileID: -7280204933483264964}
-  Template: {fileID: 0}
 --- !u!114 &11442808
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3066,22 +3397,6 @@ MonoBehaviour:
   useSpatialConstraint: 0
   spatialConstraint: {fileID: 1640695467694269042}
   Template: {fileID: 153396, guid: 472eefd56110c694798273288354869a, type: 3}
---- !u!114 &11443746
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
-  m_Name: Link_81
-  m_EditorClassIdentifier: 
-  id: 81
-  input: {fileID: 11464776}
-  output: {fileID: 11445682}
-  graph: {fileID: 11400000}
 --- !u!114 &11445150
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3106,24 +3421,24 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 725
+  zIndex: 999
   inputPins:
   - {fileID: 11497236}
   outputPins:
   - {fileID: 11407820}
   graph: {fileID: 11400000}
   offset:
-    e00: 1
+    e00: 0.8
     e01: 0
     e02: 0
-    e03: 0
+    e03: 2
     e10: 0
-    e11: 0.5
+    e11: 0.8
     e12: 0
     e13: 0
     e20: 0
     e21: 0
-    e22: 1
+    e22: 0.8
     e23: 0
     e30: 0
     e31: 0
@@ -3139,7 +3454,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -4376592776862356694}
-  Template: {fileID: 147884, guid: 68c36969be1a05e4ba39680b7d1b04b8, type: 3}
+  Template: {fileID: 3403802565155520620, guid: 1d5112b329c7a2244a7b10d009da5ccc,
+    type: 3}
 --- !u!114 &11445402
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3162,29 +3478,6 @@ MonoBehaviour:
     width: 80
     height: 15
   tangent: {x: 0, y: -1}
-  tangentStrength: 50
---- !u!114 &11445682
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: _OutputPin
-  m_EditorClassIdentifier: 
-  pinType: 1
-  node: {fileID: 11439468}
-  position: {x: 60, y: 120}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: -15
-    width: 80
-    height: 15
-  tangent: {x: 0, y: 1}
   tangentStrength: 50
 --- !u!114 &11446590
 MonoBehaviour:
@@ -3308,7 +3601,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 715
+  zIndex: 732
   inputPins:
   - {fileID: 11494480}
   outputPins:
@@ -3417,32 +3710,32 @@ MonoBehaviour:
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
-  selected: 1
-  zIndex: 727
+  selected: 0
+  zIndex: 899
   inputPins:
   - {fileID: 11446590}
   outputPins:
   - {fileID: 11494290}
   graph: {fileID: 11400000}
   offset:
-    e00: 0.3
+    e00: 1
     e01: 0
     e02: 0
-    e03: 0.4
+    e03: -1
     e10: 0
-    e11: 0.3
+    e11: 1
     e12: 0
-    e13: 1.75
+    e13: 0
     e20: 0
     e21: 0
-    e22: 0.3
-    e23: 0
+    e22: 1
+    e23: -1
     e30: 0
     e31: 0
     e32: 0
     e33: 1
   consumeOnAttach: 0
-  attachmentProbability: 1
+  attachmentProbability: 0.5
   IsStatic: 1
   affectsNavigation: 0
   selectionRuleEnabled: 0
@@ -3451,7 +3744,7 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -631136689999959853}
-  Template: {fileID: 125922, guid: 76b5d23686a3ea24ba6ef71373bd62ed, type: 3}
+  Template: {fileID: 139238, guid: ea39c929a43fec843a8747fa0f34346e, type: 3}
 --- !u!114 &11454108
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3491,55 +3784,6 @@ MonoBehaviour:
     height: 15
   tangent: {x: 0, y: 1}
   tangentStrength: 50
---- !u!114 &11454812
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d17186de4454d4c4c86339f0276cb761, type: 3}
-  m_Name: MarkerEmitterNode_84
-  m_EditorClassIdentifier: 
-  id: 87924245-e3f9-4625-8766-5a0f93bc44f0
-  caption: MarkerEmitter
-  bounds:
-    serializedVersion: 2
-    x: -27.5
-    y: 234.5
-    width: 120
-    height: 50
-  canBeDeleted: 1
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 603
-  inputPins:
-  - {fileID: 11435124}
-  outputPins: []
-  graph: {fileID: 11400000}
-  offset:
-    e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  consumeOnAttach: 1
-  attachmentProbability: 1
-  marker: {fileID: 11489462}
 --- !u!114 &11455628
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3787,7 +4031,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 724
+  zIndex: 780
   inputPins:
   - {fileID: 11475256}
   outputPins:
@@ -3876,52 +4120,6 @@ MonoBehaviour:
   input: {fileID: 11483330}
   output: {fileID: 11497630}
   graph: {fileID: 11400000}
---- !u!114 &11463814
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: _InputPin
-  m_EditorClassIdentifier: 
-  pinType: 0
-  node: {fileID: 11439468}
-  position: {x: 60, y: 0}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: 0
-    width: 80
-    height: 15
-  tangent: {x: 0, y: -1}
-  tangentStrength: 50
---- !u!114 &11464776
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
-  m_Name: MarkerEmitterNode_80_InputPin
-  m_EditorClassIdentifier: 
-  pinType: 0
-  node: {fileID: 11497494}
-  position: {x: 60, y: -2}
-  boundsOffset:
-    serializedVersion: 2
-    x: -40
-    y: 0
-    width: 80
-    height: 15
-  tangent: {x: 0, y: -1}
-  tangentStrength: 50
 --- !u!114 &11466308
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4194,24 +4392,24 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 726
+  zIndex: 967
   inputPins:
   - {fileID: 11455930}
   outputPins:
   - {fileID: 11412210}
   graph: {fileID: 11400000}
   offset:
-    e00: 0.16
+    e00: 0.8
     e01: 0
     e02: 0
     e03: 0
     e10: 0
-    e11: 1.5
+    e11: 0.8
     e12: 0
-    e13: -1.95
+    e13: 0
     e20: 0
     e21: 0
-    e22: 1.25
+    e22: 0.8
     e23: 0
     e30: 0
     e31: 0
@@ -4227,7 +4425,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -1917143329102143534}
-  Template: {fileID: 147884, guid: 68c36969be1a05e4ba39680b7d1b04b8, type: 3}
+  Template: {fileID: 6398791782765014602, guid: b6599389008837c4e81e58f151bd5431,
+    type: 3}
 --- !u!114 &11475098
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4344,7 +4543,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 694
+  zIndex: 954
   inputPins:
   - {fileID: 11410814}
   outputPins:
@@ -4395,14 +4594,14 @@ MonoBehaviour:
   bounds:
     serializedVersion: 2
     x: 259.5
-    y: 235.5
+    y: 234.07587
     width: 120
     height: 50
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 637
+  zIndex: 1049
   inputPins:
   - {fileID: 11466308}
   outputPins: []
@@ -4427,35 +4626,6 @@ MonoBehaviour:
   consumeOnAttach: 1
   attachmentProbability: 1
   marker: {fileID: 11449412}
---- !u!114 &11478578
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f86a247f92be461b8448085107abfca, type: 3}
-  m_Name: MarkerNode_10
-  m_EditorClassIdentifier: 
-  id: 4e5dedf7-ceb9-453a-a04c-2df81a7fb2e1
-  caption: WallHalfSeparator
-  bounds:
-    serializedVersion: 2
-    x: 764
-    y: 583
-    width: 120
-    height: 50
-  canBeDeleted: 1
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 542
-  inputPins: []
-  outputPins:
-  - {fileID: 11423862}
-  graph: {fileID: 11400000}
 --- !u!114 &11479896
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4525,14 +4695,14 @@ MonoBehaviour:
   bounds:
     serializedVersion: 2
     x: -305.5
-    y: 649.5
+    y: 650.98206
     width: 120
     height: 120
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 709
+  zIndex: 929
   inputPins:
   - {fileID: 11456844}
   outputPins:
@@ -4556,7 +4726,7 @@ MonoBehaviour:
     e32: 0
     e33: 1
   consumeOnAttach: 1
-  attachmentProbability: 0.25
+  attachmentProbability: 1
   IsStatic: 1
   affectsNavigation: 0
   selectionRuleEnabled: 0
@@ -4738,80 +4908,6 @@ MonoBehaviour:
   outputPins:
   - {fileID: 11436368}
   graph: {fileID: 11400000}
---- !u!114 &11485448
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
-  m_Name: Link_79
-  m_EditorClassIdentifier: 
-  id: 79
-  input: {fileID: 11463814}
-  output: {fileID: 11461282}
-  graph: {fileID: 11400000}
---- !u!114 &11485522
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfc1d246dd77b46a4aee970ab911ea63, type: 3}
-  m_Name: MeshNode_82
-  m_EditorClassIdentifier: 
-  id: 31bd3594-d410-4b85-8219-3ac54d7e0083
-  caption: Game Object Node
-  bounds:
-    serializedVersion: 2
-    x: -27.5
-    y: 77.5
-    width: 120
-    height: 120
-  canBeDeleted: 1
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 673
-  inputPins:
-  - {fileID: 11431472}
-  outputPins:
-  - {fileID: 11422394}
-  graph: {fileID: 11400000}
-  offset:
-    e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  consumeOnAttach: 0
-  attachmentProbability: 1
-  IsStatic: 1
-  affectsNavigation: 1
-  selectionRuleEnabled: 0
-  selectionRuleClassName: 
-  transformRuleEnabled: 0
-  transformRuleClassName: 
-  useSpatialConstraint: 0
-  spatialConstraint: {fileID: 6495247407618717067}
-  Template: {fileID: 0}
 --- !u!114 &11487390
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4925,32 +5021,32 @@ MonoBehaviour:
   caption: Game Object Node
   bounds:
     serializedVersion: 2
-    x: 428.5
-    y: 88.61128
+    x: 427.08276
+    y: 90.028534
     width: 120
     height: 120
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 711
+  zIndex: 965
   inputPins:
   - {fileID: 11401114}
   outputPins:
   - {fileID: 11460134}
   graph: {fileID: 11400000}
   offset:
-    e00: 1.25
+    e00: 1
     e01: 0
     e02: 0
     e03: 0
     e10: 0
-    e11: 1
+    e11: 0.8
     e12: 0
     e13: 0.01
     e20: 0
     e21: 0
-    e22: 1.25
+    e22: 1
     e23: 0
     e30: 0
     e31: 0
@@ -4966,7 +5062,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -3634906050885392776}
-  Template: {fileID: 117512, guid: f3be1ef107933d34d9ca25815249a775, type: 3}
+  Template: {fileID: 6398791782765014602, guid: b6599389008837c4e81e58f151bd5431,
+    type: 3}
 --- !u!114 &11489414
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5007,7 +5104,7 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 658
+  zIndex: 936
   inputPins: []
   outputPins:
   - {fileID: 11472354}
@@ -5081,24 +5178,24 @@ MonoBehaviour:
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 682
+  zIndex: 1043
   inputPins:
   - {fileID: 11445402}
   outputPins:
   - {fileID: 11479896}
   graph: {fileID: 11400000}
   offset:
-    e00: 1
+    e00: 0.8
     e01: 0
     e02: 0
-    e03: 0
+    e03: 1.7
     e10: 0
-    e11: 1
+    e11: 0.8
     e12: 0
     e13: 0
     e20: 0
     e21: 0
-    e22: 1
+    e22: 0.8
     e23: 0
     e30: 0
     e31: 0
@@ -5114,7 +5211,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: 5358591861568464043}
-  Template: {fileID: 176122, guid: 939f27c57ef13654eafcf37ff873a454, type: 3}
+  Template: {fileID: 3403802565155520620, guid: 1d5112b329c7a2244a7b10d009da5ccc,
+    type: 3}
 --- !u!114 &11491992
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5132,32 +5230,32 @@ MonoBehaviour:
   bounds:
     serializedVersion: 2
     x: -232.29999
-    y: 122.5
+    y: 121.01942
     width: 120
     height: 120
   canBeDeleted: 1
   canBeSelected: 1
   canBeMoved: 1
   selected: 0
-  zIndex: 664
+  zIndex: 1039
   inputPins:
   - {fileID: 11457260}
   outputPins:
   - {fileID: 11470646}
   graph: {fileID: 11400000}
   offset:
-    e00: 1
+    e00: 0.8
     e01: 0
     e02: 0
-    e03: 0
+    e03: 2
     e10: 0
-    e11: 1
+    e11: 0.8
     e12: 0
     e13: 0.01
     e20: 0
     e21: 0
-    e22: 1
-    e23: 0
+    e22: 0.8
+    e23: -2
     e30: 0
     e31: 0
     e32: 0
@@ -5172,7 +5270,8 @@ MonoBehaviour:
   transformRuleClassName: 
   useSpatialConstraint: 0
   spatialConstraint: {fileID: -4656275574264400173}
-  Template: {fileID: 137298, guid: 9830f561f80768b4f92139c1c15bc835, type: 3}
+  Template: {fileID: 1710175089772416374, guid: 5e03a2e4864746643a5abcca20a89ec9,
+    type: 3}
 --- !u!114 &11493772
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5313,55 +5412,6 @@ MonoBehaviour:
     height: 15
   tangent: {x: 0, y: -1}
   tangentStrength: 50
---- !u!114 &11497494
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d17186de4454d4c4c86339f0276cb761, type: 3}
-  m_Name: MarkerEmitterNode_80
-  m_EditorClassIdentifier: 
-  id: 7485b1fe-16de-465e-9712-ad6de2837135
-  caption: MarkerEmitter
-  bounds:
-    serializedVersion: 2
-    x: 759.5
-    y: 236.5
-    width: 120
-    height: 50
-  canBeDeleted: 1
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 625
-  inputPins:
-  - {fileID: 11464776}
-  outputPins: []
-  graph: {fileID: 11400000}
-  offset:
-    e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  consumeOnAttach: 1
-  attachmentProbability: 1
-  marker: {fileID: 11489462}
 --- !u!114 &11497630
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5385,6 +5435,22 @@ MonoBehaviour:
     height: 15
   tangent: {x: 0, y: 1}
   tangentStrength: 50
+--- !u!114 &8083389187001200
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_116
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 116
+  input: {fileID: -4756607948261165037}
+  output: {fileID: 9111785340794209314}
+  graph: {fileID: 11400000}
 --- !u!114 &155304066695410998
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5453,6 +5519,22 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &290837596676352851
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_115
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 115
+  input: {fileID: 1859914951566302673}
+  output: {fileID: 11449984}
+  graph: {fileID: 11400000}
 --- !u!114 &411073507795343368
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5493,7 +5575,7 @@ MonoBehaviour:
   - {fileID: 3523730146346086018}
   links: []
   asset: {fileID: -8986383036579738638}
---- !u!114 &1123782160891202683
+--- !u!114 &492632107567574893
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5504,15 +5586,33 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 473b3d45cb4f50043ba3a6be2df48e2d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.SpatialConstraints.SpatialConstraintGraph
   indexCounter:
     index: 0
   topZIndex:
     index: 0
   nodes:
-  - {fileID: 3688873189190196780}
+  - {fileID: 8829248895207286625}
   links: []
-  asset: {fileID: -7280204933483264964}
+  asset: {fileID: 528735099248703310}
+--- !u!114 &528735099248703310
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8e932ba1f67d245ac1a041984c7f5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.SpatialConstraints.SpatialConstraintAsset
+  rotateToFit: 1
+  applyFitRotation: 0
+  applyMarkerRotation: 1
+  checkRelativeToMarkerRotation: 1
+  hostThemeNode: {fileID: 5560394248447595783}
+  graph: {fileID: 492632107567574893}
 --- !u!114 &1425605056327363872
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5549,6 +5649,29 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11442808}
   graph: {fileID: -6384765407842826295}
+--- !u!114 &1859914951566302673
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerEmitterNode_6de28c38-c03e-4ad8-9c4e-f1bfc6ca70f5_InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: 5916791055599211492}
+  position: {x: 60, y: -2}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
 --- !u!114 &2139866879189879639
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5709,6 +5832,35 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &2805870159473012901
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f86a247f92be461b8448085107abfca, type: 3}
+  m_Name: MarkerNode_0a98e837-9295-4357-8b58-81bcb1130308
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerNode
+  id: 0a98e837-9295-4357-8b58-81bcb1130308
+  caption: Lights
+  bounds:
+    serializedVersion: 2
+    x: 1394.539
+    y: 313.92627
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 992
+  inputPins: []
+  outputPins:
+  - {fileID: 5363777591108149221}
+  graph: {fileID: 11400000}
 --- !u!114 &2832033162675858215
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5785,6 +5937,35 @@ MonoBehaviour:
   - {fileID: 5571202655237761250}
   links: []
   asset: {fileID: 3711579381391155338}
+--- !u!114 &3352066003332370288
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f86a247f92be461b8448085107abfca, type: 3}
+  m_Name: MarkerNode_b1f76c0c-f0ea-4126-8cef-52fe2d046c0e
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerNode
+  id: b1f76c0c-f0ea-4126-8cef-52fe2d046c0e
+  caption: RoomLights
+  bounds:
+    serializedVersion: 2
+    x: 1561.6714
+    y: 312.3929
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1014
+  inputPins: []
+  outputPins:
+  - {fileID: 9111785340794209314}
+  graph: {fileID: 11400000}
 --- !u!114 &3523730146346086018
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5839,7 +6020,7 @@ MonoBehaviour:
   - {fileID: 7846821280277918112}
   links: []
   asset: {fileID: -7628909718599824014}
---- !u!114 &3688873189190196780
+--- !u!114 &3680843061108705076
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5848,31 +6029,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 584263142da7e3f4ebae84cbbc5b4b65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  id: 3f9ef826-5b48-4aa3-81c0-02700b6c0fe8
-  caption: 
-  bounds:
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: _OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: -8872799847037995439}
+  position: {x: 60, y: 120}
+  boundsOffset:
     serializedVersion: 2
-    x: 90
-    y: 90
-    width: 20
-    height: 20
-  canBeDeleted: 0
-  canBeSelected: 1
-  canBeMoved: 1
-  selected: 0
-  zIndex: 0
-  inputPins: []
-  outputPins: []
-  graph: {fileID: 1123782160891202683}
-  ruleDomain: 0
-  isSnapped: 1
-  constraints: []
-  constraintEvaluationMode: 0
-  exclusionRuleSearchRadius: 0.1
-  exclusionRuleMarkersToRemove: []
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
 --- !u!114 &3711579381391155338
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5931,6 +6101,29 @@ MonoBehaviour:
   - {fileID: 204208343428404956}
   links: []
   asset: {fileID: -5917960784476610096}
+--- !u!114 &4314298898473382596
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: _InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: -3804990566651152756}
+  position: {x: 60, y: 0}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
 --- !u!114 &4408928074293291498
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6063,6 +6256,29 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11490566}
   graph: {fileID: 4408928074293291498}
+--- !u!114 &5363777591108149221
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerNode_0a98e837-9295-4357-8b58-81bcb1130308_OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: 2805870159473012901}
+  position: {x: 60, y: 48}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
 --- !u!114 &5369936730635299708
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6081,6 +6297,64 @@ MonoBehaviour:
   checkRelativeToMarkerRotation: 1
   hostThemeNode: {fileID: 11402108}
   graph: {fileID: 6101669088626010228}
+--- !u!114 &5560394248447595783
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc1d246dd77b46a4aee970ab911ea63, type: 3}
+  m_Name: MeshNode_94efe5c0-f690-44a8-a865-9385b4532b02
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.GameObjectNode
+  id: 94efe5c0-f690-44a8-a865-9385b4532b02
+  caption: Game Object Node
+  bounds:
+    serializedVersion: 2
+    x: 1419.072
+    y: 400.05917
+    width: 120
+    height: 120
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1000
+  inputPins:
+  - {fileID: -6828324755896145096}
+  outputPins:
+  - {fileID: -5798866898555195091}
+  graph: {fileID: 11400000}
+  offset:
+    e00: -1
+    e01: 0
+    e02: -0.00000008742278
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 3
+    e20: 0.00000008742278
+    e21: 0
+    e22: -1
+    e23: -0.5
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 0.5
+  IsStatic: 0
+  affectsNavigation: 1
+  selectionRuleEnabled: 0
+  selectionRuleClassName: 
+  transformRuleEnabled: 0
+  transformRuleClassName: 
+  useSpatialConstraint: 0
+  spatialConstraint: {fileID: 528735099248703310}
+  Template: {fileID: 1706444544301600, guid: 57b7d98bf221b694e880ed3c5a416021, type: 3}
 --- !u!114 &5571202655237761250
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6115,6 +6389,29 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &5811449810634905653
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerEmitterNode_3d386076-cf7b-432c-8dae-475825147652_InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: -3917015726302296648}
+  position: {x: 60, y: -2}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
 --- !u!114 &5867364406417900843
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6149,6 +6446,55 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &5916791055599211492
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d17186de4454d4c4c86339f0276cb761, type: 3}
+  m_Name: MarkerEmitterNode_6de28c38-c03e-4ad8-9c4e-f1bfc6ca70f5
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerEmitterNode
+  id: 6de28c38-c03e-4ad8-9c4e-f1bfc6ca70f5
+  caption: MarkerEmitter
+  bounds:
+    serializedVersion: 2
+    x: 110.64017
+    y: 241.89937
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 1020
+  inputPins:
+  - {fileID: 1859914951566302673}
+  outputPins: []
+  graph: {fileID: 11400000}
+  offset:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 1
+  marker: {fileID: 3352066003332370288}
 --- !u!114 &6101669088626010228
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6169,6 +6515,29 @@ MonoBehaviour:
   - {fileID: 6209138159632354412}
   links: []
   asset: {fileID: 5369936730635299708}
+--- !u!114 &6108358912543052251
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerEmitterNode_65b1d5f2-99d1-4f70-944a-1ae65bb6f131_InputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 0
+  node: {fileID: -5638356208680556296}
+  position: {x: 60, y: -2}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: 0
+    width: 80
+    height: 15
+  tangent: {x: 0, y: -1}
+  tangentStrength: 50
 --- !u!114 &6209138159632354412
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6237,6 +6606,29 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &6405857091923519921
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerNode_b13815b0-88e1-4d4c-8478-3f1ca6b7a72f_OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: 0}
+  position: {x: 60, y: 48}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
 --- !u!114 &6477743900859460874
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6271,7 +6663,7 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
---- !u!114 &6495247407618717067
+--- !u!114 &6783487545699507099
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6280,15 +6672,56 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec8e932ba1f67d245ac1a041984c7f5a, type: 3}
+  m_Script: {fileID: 11500000, guid: 473b3d45cb4f50043ba3a6be2df48e2d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  rotateToFit: 1
-  applyFitRotation: 0
-  applyMarkerRotation: 1
-  checkRelativeToMarkerRotation: 1
-  hostThemeNode: {fileID: 11485522}
-  graph: {fileID: 7966403656749168266}
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.SpatialConstraints.SpatialConstraintGraph
+  indexCounter:
+    index: 0
+  topZIndex:
+    index: 0
+  nodes:
+  - {fileID: -477279371806355528}
+  links: []
+  asset: {fileID: -987254368731697535}
+--- !u!114 &7033874817094921113
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerNode_bdb97d63-f02b-4bae-b93d-1b9b98c8a852_OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: 0}
+  position: {x: 60, y: 48}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50
+--- !u!114 &7156011535555391105
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_114
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 114
+  input: {fileID: -1453365272143741782}
+  output: {fileID: 11407820}
+  graph: {fileID: 11400000}
 --- !u!114 &7279260854114861990
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6357,7 +6790,7 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
---- !u!114 &7966403656749168266
+--- !u!114 &8091820952087652181
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6366,17 +6799,96 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 473b3d45cb4f50043ba3a6be2df48e2d, type: 3}
+  m_Script: {fileID: 11500000, guid: c1574844e380142bb9f5e4a8003b85a1, type: 3}
+  m_Name: Link_119
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphLink
+  id: 119
+  input: {fileID: 6108358912543052251}
+  output: {fileID: 11479896}
+  graph: {fileID: 11400000}
+--- !u!114 &8829248895207286625
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584263142da7e3f4ebae84cbbc5b4b65, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  indexCounter:
-    index: 0
-  topZIndex:
-    index: 0
-  nodes:
-  - {fileID: -6370755329773034864}
-  links: []
-  asset: {fileID: 6495247407618717067}
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.SpatialConstraints.SCReferenceNode
+  id: 09e9d61d-bf6e-4f4f-8208-499aaf1e27eb
+  caption: 
+  bounds:
+    serializedVersion: 2
+    x: 90
+    y: 90
+    width: 20
+    height: 20
+  canBeDeleted: 0
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 0
+  inputPins: []
+  outputPins: []
+  graph: {fileID: 492632107567574893}
+  ruleDomain: 0
+  isSnapped: 1
+  constraints: []
+  constraintEvaluationMode: 0
+  exclusionRuleSearchRadius: 0.1
+  exclusionRuleMarkersToRemove: []
+--- !u!114 &8988666075200941560
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d17186de4454d4c4c86339f0276cb761, type: 3}
+  m_Name: MarkerEmitterNode_6cab4ffc-98f1-4eb2-9791-d33f9bd06f9b
+  m_EditorClassIdentifier: DungeonArchitect.Core::DungeonArchitect.Graphs.MarkerEmitterNode
+  id: 6cab4ffc-98f1-4eb2-9791-d33f9bd06f9b
+  caption: MarkerEmitter
+  bounds:
+    serializedVersion: 2
+    x: 722.9401
+    y: 243.3932
+    width: 120
+    height: 50
+  canBeDeleted: 1
+  canBeSelected: 1
+  canBeMoved: 1
+  selected: 0
+  zIndex: 998
+  inputPins:
+  - {fileID: -1453365272143741782}
+  outputPins: []
+  graph: {fileID: 11400000}
+  offset:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  consumeOnAttach: 1
+  attachmentProbability: 1
+  marker: {fileID: 2805870159473012901}
 --- !u!114 &9038173903436966824
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -6411,3 +6923,26 @@ MonoBehaviour:
   constraintEvaluationMode: 0
   exclusionRuleSearchRadius: 0.1
   exclusionRuleMarkersToRemove: []
+--- !u!114 &9111785340794209314
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a4af758c5024ee3ad022895232667f, type: 3}
+  m_Name: MarkerNode_b1f76c0c-f0ea-4126-8cef-52fe2d046c0e_OutputPin
+  m_EditorClassIdentifier: DungeonArchitect.Modules.Graph::DungeonArchitect.Graphs.GraphPin
+  pinType: 1
+  node: {fileID: 3352066003332370288}
+  position: {x: 60, y: 48}
+  boundsOffset:
+    serializedVersion: 2
+    x: -40
+    y: -15
+    width: 80
+    height: 15
+  tangent: {x: 0, y: 1}
+  tangentStrength: 50

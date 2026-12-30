@@ -16,13 +16,15 @@ public class SkulkerBrain : MonoBehaviour
         var Idle = new Idle(references);
         var Attacks = new Attacks(references);
         var Hit = new Hit(references);
+        var Dead = new Dead(references);
         //TRANSITION
         At(Idle, FollowPlayer, () => references.movement.playerDetected);
         At(FollowPlayer, Idle, () => !references.movement.playerDetected);
         At(FollowPlayer, Attacks, () => references.movement.ClosetoPlayer());
         At(Attacks, FollowPlayer, () => !references.attack.canAttack);
-        Any(Hit, () => references.combat.isHit);
         At(Hit, Idle, () => !references.combat.isHit);
+        Any(Hit, () => references.combat.isHit);
+        Any(Dead, () => references.combat.isDead);
         //START STATE
         stateMachine.SetState(Idle);
         //FUNCTIONS
